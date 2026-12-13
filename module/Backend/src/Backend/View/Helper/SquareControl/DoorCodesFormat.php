@@ -16,9 +16,9 @@ class DoorCodesFormat extends AbstractHelper
 
         $html .= '<tr class="gray">';
         $html .= '<th>' . $view->t('Name') . '</th>';
-        $html .= '<th>' . $view->t('Date (Start)') . '</th>';
-        $html .= '<th>' . $view->t('Date (End)') . '</th>';
-        $html .= '<th>' . $view->t('Time') . '</th>';
+        // $html .= '<th>' . $view->t('Date (Start)') . '</th>';
+        // $html .= '<th>' . $view->t('Date (End)') . '</th>';
+        // $html .= '<th>' . $view->t('Time') . '</th>';
         $html .= '<th class="no-print">&nbsp;</th>';
         $html .= '</tr>';
 

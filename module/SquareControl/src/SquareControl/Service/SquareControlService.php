@@ -7,6 +7,7 @@ use Base\Manager\OptionManager;
 use Base\Service\AbstractService;
 use Booking\Manager\BookingManager;
 use Booking\Manager\ReservationManager;
+use Zend\Cache\StorageFactory;
 
 class SquareControlService extends AbstractService
 {
@@ -22,6 +23,26 @@ class SquareControlService extends AbstractService
         $this->optionManager = $optionManager;
         $this->bookingManager = $bookingManager;
         $this->reservationManager = $reservationManager;
+
+        $this->cache = StorageFactory::factory([
+    		'adapter' => [
+        		'name'    => 'filesystem', // e.g., filesystem, memcached, redis, apc, memory
+        		'options' => [
+            		'cache_dir' => getcwd() . '/data/cache/',
+            		'ttl'       => $this->configManager->get('squareControlBaseUriCacheTime'),
+        		],
+    		],
+    		'plugins' => [
+        		// Required for storing arrays or objects in adapters like Filesystem
+        		'Serializer',
+        		'ExceptionHandler' => [
+            		'throw_exceptions' => false,
+        		],
+    		],
+		]);
+
+        $this->cacheKey = "loxone_miniserver_url_" . $this->configManager->get('squareControlID');
+		$this->client = new \GuzzleHttp\Client(['timeout' => 5.0]);
     }
 
     public function deleteDoorCode($bid) {
@@ -46,7 +67,7 @@ class SquareControlService extends AbstractService
 
         $result = $this->sendRequest($request);
 
-        if ($result['LL']['Code'] == '200') {
+        if ($result && $result['LL']['Code'] == '200') {
            return true;
         }
 
@@ -74,7 +95,7 @@ class SquareControlService extends AbstractService
 
         $result = $this->sendRequest($request);
 
-        if ($result['LL']['Code'] == '200') {
+        if ($result && $result['LL']['Code'] == '200') {
            return true;
         }
 
@@ -127,7 +148,7 @@ class SquareControlService extends AbstractService
 
         $result = $this->sendRequest($request);
 
-        if ($result['LL']['Code'] == '200') {
+        if ($result && $result['LL']['Code'] == '200') {
            return true;
         }
 
@@ -140,8 +161,7 @@ class SquareControlService extends AbstractService
         $request = $this->configManager->get('getDoorCodesRequest');
         $result = $this->sendRequest($request);
 
-
-        if ($result['LL']['Code'] == '200') {
+        if ($result && $result['LL']['Code'] == '200') {
             $codes = json_decode($result['LL']['value']);
             return array_reverse($codes);
         }
@@ -154,11 +174,13 @@ class SquareControlService extends AbstractService
 
         $inActiveBookingDoorCodes = array();
 
-        foreach($codes as $code) {
+        if ($codes) {
+          foreach($codes as $code) {
 
             if (strpos($code->name, 'booking-') === 0) {
                 $inActiveBookingDoorCodes[] = $code;
             }
+          }
         }
 
         return $inActiveBookingDoorCodes;
@@ -168,18 +190,15 @@ class SquareControlService extends AbstractService
      public function getInactiveDoorCodes() {
 
         $codes = $this->getAllDoorCodes();
-        // syslog(LOG_EMERG, json_encode($codes));
-        
-        $timest = time();
 
         $inActiveDoorCodes = array();
 
-        foreach($codes as $code) {
-
-            if ($code->isActive == false && $timest > $code->timeTo) {
+        if ($codes) {
+          foreach($codes as $code) {
+            if ($code->isActive == false) {
                 $inActiveDoorCodes[] = $code;
-                // syslog(LOG_EMERG, json_encode($code));
             }
+          }
         }
 
         return $inActiveDoorCodes;
@@ -191,11 +210,12 @@ class SquareControlService extends AbstractService
         $codes = $this->getAllDoorCodes();
 
         // search for bid in result
-        foreach($codes as $code) {
+        if ($codes) {
+          foreach($codes as $code) {
             if ($code->name === 'booking-' . $bid) {
-                // syslog(LOG_EMERG, $code->uuid);
                 return $code->uuid;        
             }    
+          }
         }    
         return null;
     }
@@ -204,9 +224,10 @@ class SquareControlService extends AbstractService
 
         $codes = $this->getInActiveDoorCodes();
 
-        foreach($codes as $code) {
-            // syslog(LOG_EMERG, $code->name);
+        if ($codes) {
+          foreach($codes as $code) {
             $this->deleteDoorCodeByUuid($code->uuid);
+          }
         }
 
     }
@@ -215,33 +236,88 @@ class SquareControlService extends AbstractService
 
         $codes = $this->getInActiveBookingDoorCodes();
 
-        foreach($codes as $code) {
-            // syslog(LOG_EMERG, $code->name);
+        if ($codes) {
+          foreach($codes as $code) {
             $this->deleteDoorCodeByUuid($code->uuid);
+          }
         }
 
     } 
 
     private function sendRequest($request) {
-
-        # senden mit guzzle
         try {
-            $client = new \GuzzleHttp\Client();
-            $http_res = $client->get($request);
-            $http_status = $http_res->getStatusCode();
-            if ($http_status == 200) {
-                $result = json_decode($http_res->getBody(), true);
-                return $result;   
-            }
+            $baseUrl = $this->getMiniserverUrl();
+            return $this->executeRequest($baseUrl . '/' . $request);
         }
         catch (\Exception $e) {
-            # catch all
-            // syslog(LOG_EMERG, $e->getMessage());
+            // Bei Verbindungsfehler Cache-Eintrag entfernen und einmalig erneuern
+            $this->cache->removeItem($this->cacheKey);
+            $baseUrl = $this->getMiniserverUrl();
+
+            return $this->executeRequest($baseUrl . '/' . $request);
         }
 
         return false;
+    }
 
-    }    
+    private function executeRequest($request) {
+        try {
+        	$auth_user = $this->configManager->get('squareControlAuthUser');
+        	$auth_pw = $this->configManager->get('squareControlAuthPw');
+
+        	$http_res = $this->client->request('GET', $request, [
+           		'auth' => [$auth_user, $auth_pw],
+           		// Optional, falls das Zertifikat bei direkter IP-Weiterleitung abweicht:
+           		// 'verify' => false
+        	]);
+
+        	$http_status = $http_res->getStatusCode();
+        	if ($http_status == 200) {
+           		$result = json_decode($http_res->getBody(), true);
+           		return $result;
+        	}
+		}
+        catch (\Exception $e) {
+            # catch all
+            //syslog(LOG_EMERG, $e->getMessage());
+        }
+
+        return false;
+    }   
+
+    private function getMiniserverUrl()
+    {
+        $client = new \GuzzleHttp\Client();
+
+        // 1. Gecachte URL aus dem Zend Storage abrufen
+        if ($this->cache->hasItem($this->cacheKey)) {
+            $cachedUrl = $this->cache->getItem($this->cacheKey);
+            if (is_string($cachedUrl) && $cachedUrl !== '') {
+                // var_dump($cachedUrl);
+           		return $cachedUrl;
+            }
+        }
+
+        // 1. Ziel-URL über dns.loxonecloud.com ermitteln (ohne Redirect zu folgen)
+        $initialResponse = $this->client->request('GET', $this->configManager->get('squareControlBaseUri') . '/' . $this->configManager->get('squareControlID'), [
+           'allow_redirects' => false,
+           'http_errors' => false
+        ]);
+
+        if ($initialResponse->getStatusCode() === 307 && $initialResponse->hasHeader('Location')) {
+           // Basis-URL des Miniservers extrahieren (z.B. https://loxonecloud.com)
+           $targetUrl = rtrim($initialResponse->getHeaderLine('Location'), '/');
+
+           // 3. URL im Zend Cache speichern
+           $this->cache->setItem($this->cacheKey, $targetUrl);
+
+           return $targetUrl;
+        } else {
+           throw new RuntimeException(
+              "Loxone DNS-Auflösung fehlgeschlagen. Status: " . $initialResponse->status()
+           );
+        }
+    } 
     
     public function createDoorCode($bid, $doorCode) {
 
@@ -274,7 +350,7 @@ class SquareControlService extends AbstractService
 
         $result = $this->sendRequest($request);
 
-        if ($result['LL']['Code'] == '200') {
+        if ($result && $result['LL']['Code'] == '200') {
            return true;
         }
 
