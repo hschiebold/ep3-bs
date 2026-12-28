@@ -1,5 +1,5 @@
 // Use a cacheName for cache versioning
-var cacheName = 'tvas_dev_v2.4:static';
+var cacheName = 'tvas_dev_v2.6:static';
 
 // During the installation phase, you'll usually want to cache static assets.
 self.addEventListener('install', function(e) {
@@ -9,10 +9,10 @@ self.addEventListener('install', function(e) {
             return cache.addAll([
                 '../',
                 '../css/jquery-ui/jquery-ui.min.css',
-                '../css/default_2.2.min.css',
+                '../css/default_2.3.min.css',
                 '../css-client/default.min.css',
                 '../css-client/font-awesome-4.7.0/css/font-awesome.min.css',
-                '../css-client/tennis-rudolstadt_2.2.min.css',
+                '../css-client/tennis-rudolstadt_2.3.min.css',
                 '../css-client/stripe_2.1.min.css',  
                 '../js/jquery/jquery.min.js',
                 '../js/jquery-ui/jquery-ui.min.js',
@@ -34,7 +34,7 @@ self.addEventListener('install', function(e) {
                 '../imgs/icons/tag.png',
                 '../imgs/icons/attachment.png',
                 '../imgs-client/icons/fav.ico',
-                '../imgs-client/layout/logo.png'
+                '../imgs-client/layout/logo_tvas.png'
             ]).then(function() {
                 self.skipWaiting();
             });
