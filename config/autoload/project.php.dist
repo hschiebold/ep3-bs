@@ -32,11 +32,17 @@ return array(
     'genDoorCode' => false,
     // add a buffer to the booked time period for validity of the door code
     'doorCodeTimeBuffer' => '15 minutes',
-    // API http request for your door system
-    'getDoorCodesRequest' => 'http://admin:password@Miniserver/jdev/sps/io/Module_Uuid/codes',
-    'createDoorCodeRequest' => 'http://admin:password@Miniserver/jdev/sps/io/Module_Uuid/code/create/booking-%%bid%%/%%doorCode%%/2/1/1/%%timeFrom%%/%%timeTo%%',
-    'deactivateDoorCodeRequest' => 'http://admin:password@Miniserver/jdev/sps/io/Module_Uuid/code/deactivate/%%doorCodeUuid%%',
-    'deleteDoorCodeRequest' => 'http://admin:password@Miniserver/jdev/sps/io/Module_Uuid/code/delete/%%doorCodeUuid%%',
+    // API http request for your Loxone door system - replace Module_uuid with your one
+    'getDoorCodesRequest' => 'jdev/sps/io/Module_uuid/codes',
+    'createDoorCodeRequest' => 'jdev/sps/io/Module_uuid/code/create/booking-%%bid%%/%%doorCode%%/2/1/1/%%timeFrom%%/%%timeTo%%',
+    'updateDoorCodeRequest' => 'jdev/sps/io/Module_uuid/code/update/%%doorCodeUuid%%/1/booking-%%bid%%/2/1/1/%%timeFrom%%/%%timeTo%%',
+    'deactivateDoorCodeRequest' => 'jdev/sps/io/Module_uuid/code/deactivate/%%doorCodeUuid%%',
+    'deleteDoorCodeRequest' => 'jdev/sps/io/Module_uuid/code/delete/%%doorCodeUuid%%',
+    'squareControlID' => 'MiniserverID',
+    'squareControlBaseUri' =>  'http://dns.loxonecloud.com',
+    'squareControlBaseUriCacheTime' => 7200,
+    'squareControlAuthUser' => 'Admin',
+    'squareControlAuthPw' => 'Password',
     // show a flash message where you can manually book / pay temporarily if you disable all payment methods
     // 'tmpBookingAt' => '?',
     // enable/disable specific payment providers 
