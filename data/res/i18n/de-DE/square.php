@@ -120,6 +120,10 @@ return array(
     'and phone number' => 'und Telefonnummer',
     
     '%sError during payment: Your booking has been cancelled.%s' => '%sFehler während Bezahlvorgang: Die Buchung wurde abgebrochen.%s', 
+    '%sError during payment%s' => '%sFehler während Bezahlvorgang%s',
+    '%sPayment was canceled - booking is canceled%s' => '%sBezahlung wurde abgebrochen - Buchung ist storniert%s',
+    '%sinvalid payment information%s' => '%sungültige Bezahlvorgang Information%s', 
+    '%sinvalid payment information - we will wait for correct one - status: %s%s' => '%sungültige Bezahlvorgang Information - wir warten auf eine korrekte - Status: %s%s',
     'Your %s has been booked! The doorcode is: %s' => 'Ihr %s wurde für Sie gebucht! Der Türcode ist: %s',
     'Your %s has been booked! But the doorcode could not be send. Please contact admin by phone - %s' => 'Ihr %s wurde für Sie gebucht! Jedoch konnte der Türcode nicht gesendet werden. Bitte rufen Sie an - %s',   
     'go to payment' => 'weiter zur Zahlung', 

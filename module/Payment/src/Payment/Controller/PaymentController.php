@@ -21,6 +21,8 @@ class PaymentController extends AbstractActionController
     public function confirmAction()
     {
 
+        try {
+            
         $token = $this->getServiceLocator()->get('payum.security.http_request_verifier')->verify($this);
         $gateway = $this->getServiceLocator()->get('payum')->getGateway($token->getGatewayName());
         $tokenStorage = $this->getServiceLocator()->get('payum.options')->getTokenStorage();
@@ -69,8 +71,16 @@ class PaymentController extends AbstractActionController
            $token->setTargetUrl($doneAction);
            $tokenStorage->update($token);
            return $this->redirect()->toUrl($doneAction);
-        }
+        } 
 
+        } catch (\Exception $e) {
+           // some exception during payment process - catch all
+           // especially we catch here wrong confirm requests from bot's with invalid token
+           // maybe too much info for user ?
+           // $this->flashMessenger()->addErrorMessage(sprintf($this->t('%sinvalid payment information%s'),
+           //   '<b>', '</b>'));
+           return $this->redirectBack()->toOrigin();
+        }
     }
 
     
@@ -81,11 +91,13 @@ class PaymentController extends AbstractActionController
         $serviceManager = $this->getServiceLocator();
         $bookingManager = $serviceManager->get('Booking\Manager\BookingManager');
         $squareManager = $serviceManager->get('Square\Manager\SquareManager');
-		// is needed for flashMessenger
+        // is needed for flashMessenger
         $userSessionManager = $serviceManager->get('User\Manager\UserSessionManager');
-
+         
         $bookingService = $serviceManager->get('Booking\Service\BookingService');
 
+        try {
+            
         $token = $serviceManager->get('payum.security.http_request_verifier')->verify($this);
 
         $gateway = $serviceManager->get('payum')->getGateway($token->getGatewayName());
@@ -130,7 +142,6 @@ class PaymentController extends AbstractActionController
         $notes = $notes . $paymentNotes;
 
         $square = $squareManager->get($booking->need('sid'));
-
 
         if ($status->isCaptured() || $status->isAuthorized() || $status->isPending() || ($status->isUnknown() && $payment['status'] == 'processing') || $status->getValue() === "success" || $payment['status'] === "succeeded" ) {
 
@@ -181,20 +192,44 @@ class PaymentController extends AbstractActionController
             $notes = $notes . " payment_status: " . $status->getValue() . ' ' . $payment['status'];
             $booking->setMeta('notes', $notes);
             $bookingService->updatePaymentSingle($booking);
+
+            $serviceManager->get('payum.security.http_request_verifier')->invalidate($token);
 	    }
 	    else
         {
             // syslog(LOG_EMERG, 'doneAction - error');
-
+            // syslog(LOG_EMERG, json_encode($status));
+            // syslog(LOG_EMERG, json_encode($payment));
+            
             if (!$booking->getMeta('directpay_pending') == 'true') {
                 if(isset($payment['error']['message'])) {
                     $this->flashMessenger()->addErrorMessage(sprintf($payment['error']['message'],
                                             '<b>', '</b>'));
                 }
-                $this->flashMessenger()->addErrorMessage(sprintf($this->t('%sError during payment: Your booking has been cancelled.%s'),
-                    '<b>', '</b>'));
-            }
-            $bookingService->cancelSingle($booking);
+                if ($status->isFailed() || $status->isCanceled() || ($status->isUnknown() && $payment['status'] == 'canceled')) {
+                    $this->flashMessenger()->addErrorMessage(sprintf($this->t('%sPayment was canceled - booking is canceled%s'),
+                        '<b>', '</b>'));
+                    $bookingService->cancelSingle($booking);
+
+                    $serviceManager->get('payum.security.http_request_verifier')->invalidate($token);
+                } else {
+                    // unknown status for us like new or unknown due to wrong request from bot 
+                    // maybe too much info for user ???
+                    $this->flashMessenger()->addInfoMessage(sprintf($this->t('%sinvalid payment information - we will wait for correct one - status: %s%s'),
+                        '<b>', $status->getValue(), '</b>'));
+                }
+            } 
+            
+            // no default automated canceling due to fucking bot's
+            // $bookingService->cancelSingle($booking);
+        }
+
+        } catch (\Exception $e) {
+            // some exception during payment process - catch all
+            // especially we catch here wrong done requests from bot's with invalid token
+            // maybe too much info for user ? 
+            // $this->flashMessenger()->addErrorMessage(sprintf($this->t('%sinvalid payment information%s'),
+            //   '<b>', '</b>')); 
         }
 
         return $this->redirectBack()->toOrigin();
