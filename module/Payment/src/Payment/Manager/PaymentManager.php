@@ -1,16 +1,16 @@
 <?php
 
-namespace Payment\Service;
+namespace Payment\Manager;
 
 use Base\Manager\ConfigManager;
 use Base\Manager\OptionManager;
-use Base\Service\AbstractService;
+use Base\Manager\AbstractManager;
 use Booking\Manager\BookingManager;
 use Booking\Manager\ReservationManager;
 use Payum\Core\Storage\FilesystemStorage;
 use Payum\Core\Security\GenericTokenFactory;
 
-class PaymentService extends AbstractService
+class PaymentManager extends AbstractManager
 {
 
     protected $configManager;

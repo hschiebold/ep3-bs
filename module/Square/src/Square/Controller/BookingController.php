@@ -278,8 +278,8 @@ class BookingController extends AbstractActionController
             if (($payservice == 'paypal' || $payservice == 'stripe' || $payservice == 'klarna') && $payable) {
                 # payment checkout
                 if($payable) {
-                   $paymentService = $serviceManager->get('Payment\Service\PaymentService');
-                   return $this->redirect()->toUrl($paymentService->initBookingPayment($booking, $user, $payservice, $total, $byproducts));
+                   $paymentManager = $serviceManager->get('Payment\Manager\PaymentManager');
+                   return $this->redirect()->toUrl($paymentManager->initBookingPayment($booking, $user, $payservice, $total, $byproducts));
                 } else {
                    $bookingService->cancelSingle($booking);
                    $this->flashMessenger()->addErrorMessage(sprintf($this->t('%sSorry online booking not possible at the moment!%s'),
@@ -379,4 +379,5 @@ class BookingController extends AbstractActionController
             'origin' => $origin,
         ));
     }
+
 }

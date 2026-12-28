@@ -1,11 +1,11 @@
 <?php
 
-namespace Payment\Service;
+namespace Payment\Manager;
 
 use Zend\ServiceManager\FactoryInterface;
 use Zend\ServiceManager\ServiceLocatorInterface;
 
-class PaymentServiceFactory implements FactoryInterface
+class PaymentManagerFactory implements FactoryInterface
 {
 
     public function createService(ServiceLocatorInterface $sm)
@@ -18,7 +18,7 @@ class PaymentServiceFactory implements FactoryInterface
         $payumTokenStorage = $sm->get('payum.options')->getTokenStorage();
         $payumTokenFactory = $sm->get('payum.security.token_factory');
 
-        return new PaymentService($configManager, $optionManager, $bookingManager, $reservationManager, $payumStorage, $payumTokenStorage, $payumTokenFactory);
+        return new PaymentManager($configManager, $optionManager, $bookingManager, $reservationManager, $payumStorage, $payumTokenStorage, $payumTokenFactory);
     }
 
 }

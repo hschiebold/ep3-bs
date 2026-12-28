@@ -62,9 +62,7 @@ return array(
 
     'service_manager' => array(
         'factories' => array(
-            'Payment\Service\PaymentService' => 'Payment\Service\PaymentServiceFactory',
-            'Zend\Session\Config\ConfigInterface' => 'Zend\Session\Service\SessionConfigFactory',
-            'Zend\Session\SessionManager' => 'Zend\Session\Service\SessionManagerFactory',
+            'Payment\Manager\PaymentManager' => 'Payment\Manager\PaymentManagerFactory',
         ),
     ),
 
