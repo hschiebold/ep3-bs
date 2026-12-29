@@ -20,15 +20,16 @@
         "zendframework/zend-version": "^2.5.1",
 
         "symfony/polyfill-php71": "^1.19",
-        "payum/payum-module": "*@stable",
-        "payum/payum": "*@stable",
-        "php-http/guzzle6-adapter": "^2.0",
+        "payum/payum-module": "dev-master", 
+        "payum/core": "^1.5",
         "payum/paypal-express-checkout-nvp": "^1.5",
         "stripe/stripe-php": "6.9.0",
-        "payum/stripe": "^1.6",
-        "payum/klarna-checkout": "^1.5",
+        "payum/stripe": "dev-master",
+        "payum/klarna-checkout": "^1.5",        
+        
+        "php-http/guzzle7-adapter": "^1.1.0",
+        "php-http/message-factory": "^1.1",
         "eluceo/ical": "^0.16.0",
-
         "true/punycode": "^2.1"
     },
 
@@ -65,7 +66,11 @@
     "repositories": [
     {
         "type": "git",
-        "url": "https://github.com/lolmx/Stripe.git"
+        "url": "https://github.com/hschiebold/Stripe"
+    },
+    {
+        "type": "git",
+        "url": "https://github.com/hschiebold/PayumModule"      
     }
     ]
 }
