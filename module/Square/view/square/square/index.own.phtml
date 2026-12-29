@@ -6,6 +6,11 @@ foreach ($this->bookingsFromUser as $bid => $booking) {
     echo sprintf('<p><span class="green">' . $this->t('This %s has been %sbooked to you%s.') . '</span></p>',
         $squareType, '<b>', '</b>');
 
+    if ($booking->getMeta('doorCode')) {
+       echo sprintf('<p><span class="green">' . $this->t('%sdoorcode: %s%s') . '</span></p>',
+        '<b>', $booking->getMeta('doorCode'), '</b>'); 
+    }
+
     if ($this->validator->isCancellable($booking)) {
         echo sprintf('<p><a href="%s" class="default-button squarebox-internal-link"><span class="symbolic symbolic-cross">%s</span></a></p>',
             $this->url('square/booking/cancellation', [], ['query' => ['bid' => $bid]]), $this->t('Cancel this booking'));
