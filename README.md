@@ -8,7 +8,7 @@ you can combine it with classic behaviour book on billing too
 
 runnnig with PHP 8.1 - at the moment only some fixes in the existing payum, stripe and twig module for php 8.1 compatibility
 
-vendor path completely from our instance (tennis-rudolstadt.de) with extended payumModule and payumStripe
+for use with composer without modified vendor path and payumModule + payum/stripe from my forks too
 
 css, images (logo) from our instance (to be changed if somebody want's to use this version of ep3-bs)
 
