@@ -92,6 +92,7 @@ return array(
     'Book more' => 'Weitere Buchung',
     'You can %slogin%s or %sregister%s, %s to book this %s' => 'Wenn Sie sich %sanmelden%s oder %sregistrieren%s, %s können Sie diesen %s buchen',
     'This %s has been %sbooked to you%s.' => 'Dieser %s wurde %sfür Sie gebucht%s.',
+    '%sdoorcode: %s%s' => '%sTürcode: %s%s',
     'This %s is already occupied.' => 'Dieser %s ist bereits belegt.',
 
     '%s-Check' => '%s-Prüfung',
