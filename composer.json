@@ -21,13 +21,13 @@
 
         "symfony/polyfill-php71": "^1.19",
         "payum/payum-module": "dev-master", 
-        "payum/core": "^1.5",
-        "payum/paypal-express-checkout-nvp": "^1.5",
-        "stripe/stripe-php": "6.9.0",
+        "payum/core": "^1.7",
+        "payum/paypal-express-checkout-nvp": "^1.7",
+        "stripe/stripe-php": "^21.3",
         "payum/stripe": "dev-master",
-        "payum/klarna-checkout": "^1.5",        
+        "payum/klarna-checkout": "^1.7",        
         
-        "php-http/guzzle7-adapter": "^1.1.0",
+        "php-http/guzzle7-adapter": "^1.1",
         "php-http/message-factory": "^1.1",
         "eluceo/ical": "^0.16.0",
         "true/punycode": "^2.1"
