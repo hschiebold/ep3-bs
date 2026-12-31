@@ -17,6 +17,13 @@ use Zend\EventManager\Event;
 use Zend\EventManager\EventManagerInterface;
 use Zend\I18n\Translator\TranslatorInterface;
 use Zend\I18n\View\Helper\DateFormat;
+use Eluceo\iCal\Domain\Entity\Calendar;
+use Eluceo\iCal\Domain\Entity\Event as cEvent;
+use Eluceo\iCal\Presentation\Factory\CalendarFactory;
+use Eluceo\iCal\Domain\ValueObject\Location;
+use Eluceo\iCal\Domain\ValueObject\TimeSpan;
+use Eluceo\iCal\Domain\ValueObject\DateTime;
+use Eluceo\iCal\Domain\ValueObject\Uri;
 
 class NotificationListener extends AbstractListenerAggregate
 {
@@ -84,15 +91,19 @@ class NotificationListener extends AbstractListenerAggregate
         $reservationEnd = new \DateTime($reservation->need('date'));
         $reservationEnd->setTime($reservationTimeEnd[0], $reservationTimeEnd[1]);
 
-        $vCalendar = new \Eluceo\iCal\Component\Calendar($this->optionManager->get('client.website'));
-        $vEvent = new \Eluceo\iCal\Component\Event();
+        $cReservationStart = new DateTime($reservationStart, true);
+        $cReservationEnd = new DateTime($reservationEnd, true);
+
+        $vEvent = new cEvent();
         $vEvent
-            ->setDtStart($reservationStart)
-            ->setDtEnd($reservationEnd)
-            ->setNoTime(false)
+            ->setOccurrence(new TimeSpan($cReservationStart, $cReservationEnd))
             ->setSummary($this->optionManager->get('client.name.full') . ' - ' . $square->need('name'))
+            ->setLocation(new Location($square->need('name')))
+            //->setUrl(new Uri('https://example.com/meeting'))
         ;
-        $vCalendar->addComponent($vEvent);
+
+        $vCalendar = new Calendar([$vEvent]);
+        $calendar = (new CalendarFactory())->createCalendar($vCalendar); 
 
         $subject = sprintf($this->t('Your %s-booking for %s'),
             $this->optionManager->get('subject.square.type'),
@@ -172,7 +183,7 @@ class NotificationListener extends AbstractListenerAggregate
         }
 
         if ($user->getMeta('notification.bookings', 'true') == 'true') {
-            $attachments = ['event.ics' => ['name' => 'event.ics', 'disposition' => true, 'type' => 'text/calendar', 'content' => $vCalendar->render()]];            
+            $attachments = ['event.ics' => ['name' => 'event.ics', 'disposition' => true, 'type' => 'text/calendar', 'content' => (string) $calendar]];            
             $this->userMailService->send($user, $subject, $message, $attachments);
         }
 

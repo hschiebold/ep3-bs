@@ -29,7 +29,7 @@
         
         "php-http/guzzle7-adapter": "^1.1",
         "php-http/message-factory": "^1.1",
-        "eluceo/ical": "^0.16.0",
+        "eluceo/ical": "^2.0.0",
         "true/punycode": "^2.1"
     },
 
