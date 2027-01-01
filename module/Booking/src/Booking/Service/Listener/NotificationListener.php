@@ -99,9 +99,9 @@ class NotificationListener extends AbstractListenerAggregate
             ->setOccurrence(new TimeSpan($cReservationStart, $cReservationEnd))
             ->setSummary($this->optionManager->get('client.name.full') . ' - ' . $square->need('name'))
             ->setLocation(new Location($square->need('name')))
-            //->setUrl(new Uri('https://example.com/meeting'))
+            ->setUrl(new Uri($this->optionManager->need('service.website')))
         ;
-
+        S
         $vCalendar = new Calendar([$vEvent]);
         $calendar = (new CalendarFactory())->createCalendar($vCalendar); 
 
