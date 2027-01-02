@@ -129,12 +129,6 @@ function showHide() {
                     <img width="80" height="60" src="<?= $this->basePath('imgs-client/layout/stripe_icons/'.$this->stripeIcon) ?>" border="0" alt="Stripe Logo" />
                     </label>
             <?php endif; ?>
-            <?php if ($this->klarna): ?>
-                <label for="klarna" class="payment_radio">
-                <input type="radio" id="klarna" name="paymentservice" value="klarna" <?php if ($this->payment_default == 'klarna'): ?>checked<?php endif; ?> onclick="if(this.checked){document.getElementById('bf-submit').value='<?= $this->t('go to payment') ?>'}">
-                    Klarna
-                    </label>
-            <?php endif; ?> 
 
             <?php if ($this->billing): ?>
                 <label for="billing" class="payment_radio">
@@ -143,7 +137,7 @@ function showHide() {
                 </label>
             <?php endif; ?>
  
-            <?php if ($this->paypal || $this->stripe || $this->klarna): ?>
+            <?php if ($this->paypal || $this->stripe): ?>
                 <br>
                 <br>
                 <input type="submit" name="bf-submit" id="bf-submit" value="<?= $this->t('go to payment') ?>" class="default-button">

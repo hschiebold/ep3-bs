@@ -127,12 +127,6 @@ class PaymentController extends AbstractActionController
             $paymentNotes = ' direct pay with stripe ' . $payment['charges']['data'][0]['payment_method_details']['type'] . ' - ';
         }
 #stripe
-#klarna
-        if ($token->getGatewayName() == 'klarna') {
-            $bid = $payment['items']['reference'];
-            $paymentNotes = ' direct pay with klarna - ';
-        }
-#klarna
 
         if (! (is_numeric($bid) && $bid > 0)) {
             throw new RuntimeException('This booking does not exist');

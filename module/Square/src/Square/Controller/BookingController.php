@@ -159,9 +159,6 @@ class BookingController extends AbstractActionController
             $byproducts['stripeIcon'] = $this->config('stripeIcon');
 
         }
-        if ($this->config('klarna') != null && $this->config('klarna') == true) {
-            $byproducts['klarna'] = true;
-        }
         if ($this->config('billing') != null && $this->config('billing') == true) {
             $byproducts['billing'] = true;
         }
@@ -262,7 +259,7 @@ class BookingController extends AbstractActionController
             $payservice = $this->params()->fromPost('paymentservice');
             $meta = array('player-names' => serialize($playerNames), 'notes' => $notes); 
             
-            if (($payservice == 'paypal' || $payservice == 'stripe' || $payservice == 'klarna') && $payable) {
+            if (($payservice == 'paypal' || $payservice == 'stripe') && $payable) {
                    $meta['directpay'] = 'true';
             }
 
@@ -277,7 +274,7 @@ class BookingController extends AbstractActionController
             }
             $bookingManager->save($booking);
 
-            if (($payservice == 'paypal' || $payservice == 'stripe' || $payservice == 'klarna') && $payable) {
+            if (($payservice == 'paypal' || $payservice == 'stripe') && $payable) {
                 # payment checkout
                 if($payable) {
                    $paymentManager = $serviceManager->get('Payment\Manager\PaymentManager');

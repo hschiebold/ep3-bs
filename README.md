@@ -10,7 +10,7 @@ runs on Laminas MVC 3 / ServiceManager 3 with PHP 8.2 or 8.3 (the intl extension
 
 the parts of PayumModule that are needed are included in module/Payment/src/Payment/Payum (MIT license)
 
-when updating an existing installation: run composer update and set error_reporting in config/init.php to E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED (see init.php.dist)
+when updating an existing installation: remove 'klarna' and the 'klarna_checkout' gateway from config/autoload/local.php and project.php, then run composer update and set error_reporting in config/init.php to E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED (see init.php.dist)
 
 css, images (logo) from our instance (to be changed if somebody want's to use this version of ep3-bs)
 

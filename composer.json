@@ -31,7 +31,6 @@
         "laminas/laminas-validator": "^2.60",
         "laminas/laminas-view": "^2.33",
         "payum/core": "^1.7",
-        "payum/klarna-checkout": "^1.7",
         "payum/paypal-express-checkout-nvp": "^1.7",
         "payum/stripe": "dev-master",
         "php": ">=8.2 <8.4",

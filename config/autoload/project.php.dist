@@ -65,8 +65,6 @@ return array(
     'stripeWebhookSecret' => '',
     // cancel automatic the booking if payment_intent from stripe fails
     'stripeWebhookCancel' => true, 
-    // not yet fully implemented
-    'klarna' => false,
     // classic behaviour of ep3-bs with booking on bill 
     'billing' => false,
     // select which payment provider should be activated as default 

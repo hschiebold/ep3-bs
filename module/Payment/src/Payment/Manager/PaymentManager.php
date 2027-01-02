@@ -80,42 +80,9 @@ class PaymentManager extends AbstractManager
                 'stripe', $model, $proxyurl.$basepath.'/payment/booking/confirm');
         }
         #stripe checkout
-        #klarna checkout
-        if ($payservice == 'klarna') {
-            $model['purchase_country'] = 'DE';
-            $model['purchase_currency'] = 'EUR';
-            $model['locale'] = 'de-DE';
-            $this->payumStorage->update($model);
-            $captureToken = $this->payumTokenFactory->createAuthorizeToken('klarna_checkout', $model, $proxyurl.$basepath.'/payment/booking/done');
-            $notifyToken = $this->payumTokenFactory->createNotifyToken('klarna_checkout', $model);
-        }
-        #klarna checkout
-
         $targetUrl = str_replace($baseurl, $proxyurl, $captureToken->getTargetUrl());
         $captureToken->setTargetUrl($targetUrl);
         $this->payumTokenStorage->update($captureToken);
-
-        #klarna checkout update merchant details
-        if ($payservice == 'klarna') {
-            $model['merchant'] = array(
-                'terms_uri' => 'http://example.com/terms',
-                'checkout_uri' => $captureToken->getTargetUrl(),
-                'confirmation_uri' => $captureToken->getTargetUrl(),
-                'push_uri' => $notifyToken->getTargetUrl()
-            );
-            $model['cart'] = array(
-                'items' => array(
-                    array(
-                        'reference' => $booking->get('bid'),
-                        'name' => $description,
-                        'quantity' => 1,
-                        'unit_price' => $total,
-                    )
-                )
-            );
-            $this->payumStorage->update($model);
-        }
-        #klarna checkout
 
         return $captureToken->getTargetUrl();
     }
