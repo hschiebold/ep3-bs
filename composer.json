@@ -48,7 +48,6 @@
         "laminas/laminas-mime": "*@stable",
         "laminas/laminas-modulemanager": "^2.0",
         "laminas/laminas-mvc": "^2.0",
-        "laminas/laminas-navigation": "*@stable",
         "laminas/laminas-paginator": "*@stable",
         "laminas/laminas-permissions-acl": "*@stable",
         "laminas/laminas-permissions-rbac": "*@stable",
