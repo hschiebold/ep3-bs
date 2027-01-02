@@ -6,7 +6,7 @@ modified with payum / payumModule (https://github.com/Payum/PayumModule) for dir
 
 you can combine it with classic behaviour book on billing too
 
-runs on Laminas MVC 3 / ServiceManager 3 with PHP 8.2 or 8.3 (the intl extension is required)
+runs on Laminas MVC 3 / ServiceManager 3 with PHP 8.2, 8.3 or 8.4 (the intl extension is required)
 
 the parts of PayumModule that are needed are included in module/Payment/src/Payment/Payum (MIT license)
 
@@ -18,6 +18,8 @@ Klarna Checkout has been removed. Before running `composer update`:
 2. remove the `'klarna'` option from `local.php` / `project.php`
 3. if `payment_default` is `'klarna'`, change it to `'paypal'`, `'stripe'` or `'billing'`
 4. complete any pending Klarna payments, they cannot be finished after the update
+
+Mail is now sent with `symfony/mailer`, the `mail` settings in `local.php` stay the same. Existing password hashes remain valid.
 
 Then run `composer update` and set `error_reporting` in `config/init.php` to `E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED` (see `init.php.dist`).
 

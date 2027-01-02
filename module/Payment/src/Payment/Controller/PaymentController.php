@@ -4,7 +4,6 @@ namespace Payment\Controller;
 
 use DateTime;
 use RuntimeException;
-use Laminas\Crypt\Password\Bcrypt;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\Http\Response;
 use Payum\Core\Request\GetHumanStatus;

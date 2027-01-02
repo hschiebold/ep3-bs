@@ -4,7 +4,6 @@ namespace User\Controller;
 
 use DateTime;
 use RuntimeException;
-use Laminas\Crypt\Password\Bcrypt;
 use Laminas\Mvc\Controller\AbstractActionController;
 
 class AccountController extends AbstractActionController
@@ -113,10 +112,7 @@ class AccountController extends AbstractActionController
             if ($resetForm->isValid()) {
                 $resetData = $resetForm->getData();
 
-                $bcrypt = new Bcrypt();
-                $bcrypt->setCost(6);
-
-                $user->set('pw', $bcrypt->create($resetData['prf-pw1']));
+                $user->set('pw', password_hash($resetData['prf-pw1'], PASSWORD_BCRYPT, ['cost' => 6]));
 
                 $user->set('last_activity', date('Y-m-d H:i:s'));
                 $user->set('last_ip', $_SERVER['REMOTE_ADDR']);
@@ -567,12 +563,9 @@ class AccountController extends AbstractActionController
                 $passwordCurrent = $data['epf-pw-current'];
                 $passwordNew = $data['epf-pw1'];
 
-                $bcrypt = new Bcrypt();
-                $bcrypt->setCost(6);
+                if (password_verify($passwordCurrent, $user->need('pw'))) {
 
-                if ($bcrypt->verify($passwordCurrent, $user->need('pw'))) {
-
-                    $user->set('pw', $bcrypt->create($passwordNew));
+                    $user->set('pw', password_hash($passwordNew, PASSWORD_BCRYPT, ['cost' => 6]));
                     $userManager->save($user);
 
                     $this->flashMessenger()->addSuccessMessage(sprintf($this->t('Your %spassword%s has been updated'),
@@ -599,10 +592,7 @@ class AccountController extends AbstractActionController
                 $why = $data['daf-why'];
                 $passwordCurrent = $data['daf-pw-current'];
 
-                $bcrypt = new Bcrypt();
-                $bcrypt->setCost(6);
-
-                if ($bcrypt->verify($passwordCurrent, $user->need('pw'))) {
+                if (password_verify($passwordCurrent, $user->need('pw'))) {
 
                     $user->set('status', 'deleted');
                     $user->set('last_activity', date('Y-m-d H:i:s'));

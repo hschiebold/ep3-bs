@@ -28,7 +28,6 @@ return array(
         'Laminas\I18n',
         'Laminas\Mvc\I18n',
         'Laminas\Session',
-        'Laminas\Mail',
         'Laminas\Mvc\Plugin\FlashMessenger',
         'Base',
         'Setup',

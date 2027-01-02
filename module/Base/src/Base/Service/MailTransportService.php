@@ -4,11 +4,12 @@ namespace Base\Service;
 
 use Base\Manager\ConfigManager;
 use RuntimeException;
-use Laminas\Mail\Transport\File;
-use Laminas\Mail\Transport\FileOptions;
-use Laminas\Mail\Transport\Sendmail;
-use Laminas\Mail\Transport\Smtp;
-use Laminas\Mail\Transport\SmtpOptions;
+use Symfony\Component\Mailer\Transport\Dsn;
+use Symfony\Component\Mailer\Transport\NativeTransportFactory;
+use Symfony\Component\Mailer\Transport\Smtp\Auth\CramMd5Authenticator;
+use Symfony\Component\Mailer\Transport\Smtp\Auth\LoginAuthenticator;
+use Symfony\Component\Mailer\Transport\Smtp\Auth\PlainAuthenticator;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 
 class MailTransportService extends AbstractService
 {
@@ -29,39 +30,16 @@ class MailTransportService extends AbstractService
 
             switch ($mailType) {
                 case 'sendmail':
-                    $this->transport = new Sendmail();
+                    // Uses sendmail_path from php.ini, just like PHP's mail() function
+                    $this->transport = (new NativeTransportFactory())->create(new Dsn('native', 'default'));
                     break;
                 case 'smtp':
                 case 'smtp-tls':
-                    $optionsArray = array(
-                        'host' => $this->configManager->need('mail.host'),
-                        'connection_class' => $this->configManager->need('mail.auth'),
-                        'connection_config' => array(
-                            'username' => $this->configManager->need('mail.user'),
-                            'password' => $this->configManager->need('mail.pw'),
-                        ),
-                    );
-
-                    if ($mailType == 'smtp-tls') {
-                        $optionsArray['port'] = 587;
-                        $optionsArray['connection_config']['ssl'] = 'tls';
-                    }
-
-                    $optionPort = $this->configManager->get('mail.port');
-
-                    if (is_numeric($optionPort)) {
-                        $optionsArray['port'] = $optionPort;
-                    }
-
-                    $options = new SmtpOptions($optionsArray);
-
-                    $this->transport = new Smtp();
-                    $this->transport->setOptions($options);
+                    $this->transport = $this->createSmtpTransport($mailType == 'smtp-tls');
                     break;
                 case 'file':
-                    $this->transport = new File(new FileOptions([
-                        'path' => $this->configManager->get('mail.file.path', getcwd() . '/data/mails'),
-                    ]));
+                    $this->transport = new FileTransport(
+                        $this->configManager->get('mail.file.path', getcwd() . '/data/mails'));
                     break;
                 default:
                     throw new RuntimeException(sprintf($this->translate('Invalid mail type %s specified'), $mailType));
@@ -69,6 +47,40 @@ class MailTransportService extends AbstractService
         }
 
         return $this->transport;
+    }
+
+    protected function createSmtpTransport($requireTls)
+    {
+        $port = $this->configManager->get('mail.port');
+
+        if (! is_numeric($port)) {
+            $port = $requireTls ? 587 : 25;
+        }
+
+        $transport = new EsmtpTransport($this->configManager->need('mail.host'), (int) $port, false);
+
+        // 'smtp' stays unencrypted, 'smtp-tls' insists on STARTTLS
+        $transport->setAutoTls($requireTls);
+        $transport->setRequireTls($requireTls);
+
+        $authenticators = array(
+            'plain' => PlainAuthenticator::class,
+            'login' => LoginAuthenticator::class,
+            'crammd5' => CramMd5Authenticator::class,
+        );
+
+        $auth = strtolower($this->configManager->need('mail.auth'));
+
+        // 'smtp' as auth type means no authentication
+        if (isset($authenticators[$auth])) {
+            $transport->setAuthenticators(array(new $authenticators[$auth]()));
+            $transport->setUsername($this->configManager->need('mail.user'));
+            $transport->setPassword($this->configManager->need('mail.pw'));
+        } else if ($auth != 'smtp') {
+            throw new RuntimeException(sprintf('Invalid mail auth type %s specified', $auth));
+        }
+
+        return $transport;
     }
 
 }

@@ -6,6 +6,7 @@ use RuntimeException;
 use Laminas\EventManager\EventManager;
 use Laminas\EventManager\EventManagerAwareInterface;
 use Laminas\EventManager\EventManagerInterface;
+use Laminas\EventManager\SharedEventManager;
 use Laminas\I18n\Translator\TranslatorInterface;
 
 abstract class AbstractService implements EventManagerAwareInterface
@@ -35,7 +36,8 @@ abstract class AbstractService implements EventManagerAwareInterface
     public function getEventManager()
     {
         if ($this->events == null) {
-            $this->setEventManager(new EventManager());
+            // With a shared manager set, the service manager initializer keeps this instance and its listeners
+            $this->setEventManager(new EventManager(new SharedEventManager()));
         }
 
         return $this->events;

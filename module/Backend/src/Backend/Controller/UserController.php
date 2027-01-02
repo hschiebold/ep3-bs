@@ -4,7 +4,6 @@ namespace Backend\Controller;
 
 use User\Entity\User;
 use User\Table\UserTable;
-use Laminas\Crypt\Password\Bcrypt;
 use Laminas\Db\Adapter\Adapter;
 use Laminas\Mvc\Controller\AbstractActionController;
 
@@ -129,10 +128,7 @@ class UserController extends AbstractActionController
                 $pw = $eud['euf-pw'];
 
                 if ($pw) {
-                    $bcrypt = new Bcrypt();
-                    $bcrypt->setCost(6);
-
-                    $user->set('pw', $bcrypt->create($pw));
+                    $user->set('pw', password_hash($pw, PASSWORD_BCRYPT, ['cost' => 6]));
                 }
 
                 /* Personal data */

@@ -11,7 +11,6 @@ use User\Entity\User;
 use User\Entity\UserFactory;
 use User\Table\UserMetaTable;
 use User\Table\UserTable;
-use Laminas\Crypt\Password\Bcrypt;
 use Laminas\Db\Sql\Predicate\In;
 use Laminas\Db\Sql\Predicate\Like;
 use Laminas\Db\Sql\Predicate\NotIn;
@@ -52,14 +51,11 @@ class UserManager extends AbstractManager
             throw new InvalidArgumentException('User name too short');
         }
 
-        $bcrypt = new Bcrypt();
-        $bcrypt->setCost(6);
-
         $user = new User(array(
             'alias' => $alias,
             'status' => $status,
             'email' => $email,
-            'pw' => $bcrypt->create($pw),
+            'pw' => password_hash($pw, PASSWORD_BCRYPT, ['cost' => 6]),
         ), $meta);
 
         $this->save($user);

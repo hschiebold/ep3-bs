@@ -7,7 +7,6 @@ use Base\Manager\ConfigManager;
 use DateTime;
 use User\Authentication\Result;
 use User\Entity\User;
-use Laminas\Crypt\Password\Bcrypt;
 use Laminas\Session\Container;
 use Laminas\Session\SessionManager;
 use Laminas\Session\Validator\HttpUserAgent;
@@ -131,23 +130,20 @@ class UserSessionManager extends AbstractManager
             }
         }
 
-        $bcrypt = new Bcrypt();
-        $bcrypt->setCost(6);
-
         /* If legacy password is detected, use it for login and then delete it */
 
         if ($user->getMeta('legacy-pw')) {
             $legacyPw = $user->getMeta('legacy-pw');
 
             if ($legacyPw == md5($pw)) {
-                $user->set('pw', $bcrypt->create($pw));
+                $user->set('pw', password_hash($pw, PASSWORD_BCRYPT, ['cost' => 6]));
                 $user->setMeta('legacy-pw', null);
             }
         }
 
         /* Check original credentials */
 
-        if ($bcrypt->verify($pw, $user->need('pw'))) {
+        if (password_verify($pw, $user->need('pw'))) {
 
             /* Check user status */
 

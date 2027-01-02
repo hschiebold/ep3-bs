@@ -6,7 +6,7 @@ Make sure that your system meets the system requirements:
 
 - Apache HTTP Server 2+ 
    - With `mod_rewrite`
-- **PHP 8.1+**
+- **PHP 8.2, 8.3 or 8.4**
    - With `intl` extension
 - MySQL 5+  
   (or equivalent MariaDB version)

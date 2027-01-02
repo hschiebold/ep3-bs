@@ -2,10 +2,8 @@
 
 namespace Base\Service;
 
-use Laminas\Mail\Message;
-use Laminas\Mime\Message as MimeMessage;
-use Laminas\Mime\Mime;
-use Laminas\Mime\Part as MimePart;
+use Symfony\Component\Mime\Address;
+use Symfony\Component\Mime\Email;
 
 class MailService extends AbstractService
 {
@@ -19,86 +17,57 @@ class MailService extends AbstractService
         $this->mailTransport = $mailTransportService->getTransport();
     }
 
-    public function send($fromAddress, $fromName, $replyToAddress, $replyToName, $toAddress, $toName,
-        $subject, array $mimeParts)
-    {
-        $mail = new Message();
-
-        if ($fromAddress && $fromName) {
-            $mail->setFrom($fromAddress, $fromName);
-        } else if ($fromAddress) {
-            $mail->setFrom($fromAddress);
-        }
-
-        if ($replyToAddress && $replyToName) {
-            $mail->setReplyTo($replyToAddress, $replyToName);
-        } else if ($replyToAddress) {
-            $mail->setReplyTo($replyToAddress);
-        }
-
-        if ($toAddress && $toName) {
-            $mail->setTo($toAddress, $toName);
-        } else if ($toAddress) {
-            $mail->setTo($toAddress);
-        }
-
-        $mail->setSubject($subject);
-        $mail->setEncoding('utf-8');
-
-        $mime = new MimeMessage();
-        $mime->setParts($mimeParts);
-
-        $mail->setBody($mime);
-
-        $this->mailTransport->send($mail);
-
-        $this->getEventManager()->trigger('send', $mail);
-    }
-
-    public function sendWithAttachments($fromAddress, $fromName, $replyToAddress, $replyToName, $toAddress, $toName,
-        $subject, array $mimeParts, array $attachments = array())
-    {
-        foreach ($attachments as $attachment) {
-            $mimePart = new MimePart($attachment['content']);
-            $mimePart->type = $attachment['type'];
-            $mimePart->encoding = Mime::ENCODING_BASE64;
-
-            if (isset($attachment['disposition'])) {
-                $mimePart->disposition = $attachment['disposition'];
-            } else {
-                $mimePart->disposition = 'attachment';
-            }
-
-            $mimePart->filename = $attachment['name'];
-
-            $mimeParts[] = $mimePart;
-        }
-
-        $this->send($fromAddress, $fromName, $replyToAddress, $replyToName, $toAddress, $toName, $subject, $mimeParts);
-    }
-
     public function sendPlain($fromAddress, $fromName, $replyToAddress, $replyToName, $toAddress, $toName,
         $subject, $text, array $attachments = array())
     {
-        $part = new MimePart($text);
-        $part->type = 'text/plain';
-        $part->charset = 'utf-8';
+        $mail = $this->createMail($fromAddress, $fromName, $replyToAddress, $replyToName, $toAddress, $toName,
+            $subject, $attachments);
+        $mail->text($text, 'utf-8');
 
-        $mimeParts = array( $part );
-
-        $this->sendWithAttachments($fromAddress, $fromName, $replyToAddress, $replyToName, $toAddress, $toName, $subject, $mimeParts, $attachments);
+        $this->dispatch($mail);
     }
 
     public function sendHtml($fromAddress, $fromName, $replyToAddress, $replyToName, $toAddress, $toName,
         $subject, $html, array $attachments = array())
     {
-        $part = new MimePart($html);
-        $part->type = 'text/html';
-        $part->charset = 'utf-8';
+        $mail = $this->createMail($fromAddress, $fromName, $replyToAddress, $replyToName, $toAddress, $toName,
+            $subject, $attachments);
+        $mail->html($html, 'utf-8');
 
-        $mimeParts = array( $part );
+        $this->dispatch($mail);
+    }
 
-        $this->sendWithAttachments($fromAddress, $fromName, $replyToAddress, $replyToName, $toAddress, $toName, $subject, $mimeParts, $attachments);
+    protected function createMail($fromAddress, $fromName, $replyToAddress, $replyToName, $toAddress, $toName,
+        $subject, array $attachments)
+    {
+        $mail = new Email();
+
+        if ($fromAddress) {
+            $mail->from(new Address($fromAddress, (string) $fromName));
+        }
+
+        if ($replyToAddress) {
+            $mail->replyTo(new Address($replyToAddress, (string) $replyToName));
+        }
+
+        if ($toAddress) {
+            $mail->to(new Address($toAddress, (string) $toName));
+        }
+
+        $mail->subject((string) $subject);
+
+        foreach ($attachments as $attachment) {
+            $mail->attach($attachment['content'], $attachment['name'], $attachment['type']);
+        }
+
+        return $mail;
+    }
+
+    protected function dispatch(Email $mail)
+    {
+        $this->mailTransport->send($mail);
+
+        $this->getEventManager()->trigger('send', $mail);
     }
 
 }
