@@ -57,14 +57,17 @@ return array(
         'Payment',
         'Payum\PayumModule',
         'User',
-
+        'Laminas\Router',
+        'Laminas\Validator',
+        
         /**
          * Custom modules
          *
          * Place your own, custom or third party modules in the modulex/ directory
          * and they will be loaded automatically.
          */
-    ), include 'modulexes.php'),
+    ), 
+    include 'modulexes.php'),
 
     /**
      * Some further internal settings,

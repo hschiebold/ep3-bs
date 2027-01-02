@@ -6,7 +6,7 @@ use Booking\Entity\Reservation;
 use Square\Manager\SquareManager;
 use Booking\Manager\Booking\BillManager;
 use User\Manager\UserManager;
-use Zend\View\Helper\AbstractHelper;
+use Laminas\View\Helper\AbstractHelper;
 
 class BookingFormat extends AbstractHelper
 {

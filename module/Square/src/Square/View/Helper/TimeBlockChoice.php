@@ -8,7 +8,7 @@ use Booking\Manager\ReservationManager;
 use DateTime;
 use IntlDateFormatter;
 use Square\Entity\Square;
-use Zend\View\Helper\AbstractHelper;
+use Laminas\View\Helper\AbstractHelper;
 use User\Manager\UserSessionManager;
 
 class TimeBlockChoice extends AbstractHelper

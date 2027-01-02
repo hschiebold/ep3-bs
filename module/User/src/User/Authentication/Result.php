@@ -3,9 +3,9 @@
 namespace User\Authentication;
 
 use InvalidArgumentException;
-use Zend\Authentication\Result as ZendResult;
+use Laminas\Authentication\Result as LaminasResult;
 
-class Result extends ZendResult
+class Result extends LaminasResult
 {
 
     /**

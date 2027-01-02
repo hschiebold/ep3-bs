@@ -4,9 +4,9 @@ namespace Payment\Controller;
 
 use DateTime;
 use RuntimeException;
-use Zend\Crypt\Password\Bcrypt;
-use Zend\Mvc\Controller\AbstractActionController;
-use Zend\Http\Response;
+use Laminas\Crypt\Password\Bcrypt;
+use Laminas\Mvc\Controller\AbstractActionController;
+use Laminas\Http\Response;
 use Payum\Core\Request\GetHumanStatus;
 use Payum\Core\Reply\HttpResponse;
 use Payum\Core\Reply\HttpRedirect;

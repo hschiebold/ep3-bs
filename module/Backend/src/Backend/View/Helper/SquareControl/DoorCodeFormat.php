@@ -2,7 +2,7 @@
 
 namespace Backend\View\Helper\SquareControl;
 
-use Zend\View\Helper\AbstractHelper;
+use Laminas\View\Helper\AbstractHelper;
 
 class DoorCodeFormat extends AbstractHelper
 {

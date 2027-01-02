@@ -33,9 +33,11 @@ return array(
             'Base\Service\MailService' => 'Base\Service\MailServiceFactory',
             'Base\Service\MailTransportService' => 'Base\Service\MailTransportServiceFactory',
 
-            'MvcTranslator' => 'Base\I18n\Translator\TranslatorFactory',
+            // 'MvcTranslator' => 'Base\I18n\Translator\TranslatorFactory',
+            'MvcTranslator' => 'Laminas\I18n\Translator\TranslatorServiceFactory',
+            'Laminas\I18n\Translator\TranslatorInterface' => 'Laminas\Mvc\Service\TranslatorServiceFactory',
 
-            'Zend\Db\Adapter\Adapter' => 'Zend\Db\Adapter\AdapterServiceFactory',
+            'Laminas\Db\Adapter\Adapter' => 'Laminas\Db\Adapter\AdapterServiceFactory',
 
             /* Listeners */
 
@@ -43,11 +45,13 @@ return array(
         ),
 
         'initializers' => array(
-            'AbstractManager' => 'Base\Manager\AbstractManagerInitializer',
-            'AbstractService' => 'Base\Service\AbstractServiceInitializer',
+            // 'AbstractManager' => 'Base\Manager\AbstractManagerInitializer',
+            // 'AbstractService' => 'Base\Service\AbstractServiceInitializer',
         ),
 
         'aliases' => array(
+            'Router' => 'Laminas\Router\RouteStackInterface',
+            'MvcTranslator' => 'Laminas\I18n\Translator\TranslatorInterface',
             'Translator' => 'MvcTranslator',
         ),
     ),

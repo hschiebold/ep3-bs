@@ -3,74 +3,90 @@
     "description": "Online booking system for courts",
     "license": "MIT",
     "homepage": "https://bs.hbsys.de/",
-
     "require": {
-        "php": ">=8.1",
         "ext-intl": "*",
-
-        "zendframework/zend-authentication": "^2.7.0",
-        "zendframework/zend-cache": "^2.9.0",
-        "zendframework/zend-console": "^2.8.0",
-        "zendframework/zend-debug": "^2.6.0",
-        "zendframework/zend-di": "^2.6.1",
-        "zendframework/zend-diactoros": "^2.2.1",
-        "zendframework/zend-file": "^2.8.3",
-        "zendframework/zend-i18n-resources": "^2.6.1",
-        "zendframework/zend-log": "^2.12.0",
-        "zendframework/zend-version": "^2.5.1",
-
-        "symfony/polyfill-php71": "^1.19",
-        "payum/payum-module": "dev-master", 
+        "php": ">=8.1",
+        "eluceo/ical": "^2.0.0",
+        "laminas/laminas-dependency-plugin": "^2.1",
         "payum/core": "^1.7",
+        "payum/klarna-checkout": "^1.7",
         "payum/paypal-express-checkout-nvp": "^1.7",
-        "stripe/stripe-php": "^21.3",
+        "payum/payum-module": "dev-master",
         "payum/stripe": "dev-master",
-        "payum/klarna-checkout": "^1.7",        
-        
         "php-http/guzzle7-adapter": "^1.1",
         "php-http/message-factory": "^1.1",
-        "eluceo/ical": "^2.0.0",
-        "true/punycode": "^2.1"
+        "stripe/stripe-php": "^21.3",
+        "symfony/polyfill-php71": "^1.19",
+        "true/punycode": "^2.1",
+        "laminas/laminas-authentication": "*@stable",
+        "laminas/laminas-barcode": "*@stable",
+        "laminas/laminas-cache": "*@stable",
+        "laminas/laminas-captcha": "*@stable",
+        "laminas/laminas-code": "*@stable",
+        "laminas/laminas-config": "*@stable",
+        "laminas/laminas-console": "*@stable",
+        "laminas/laminas-crypt": "*@stable",
+        "laminas/laminas-db": "*@stable",
+        "laminas/laminas-di": "*@stable",
+        "laminas/laminas-dom": "*@stable",
+        "laminas/laminas-escaper": "*@stable",
+        "laminas/laminas-eventmanager": "*@stable",
+        "laminas/laminas-feed": "*@stable",
+        "laminas/laminas-file": "*@stable",
+        "laminas/laminas-filter": "*@stable",
+        "laminas/laminas-form": "*@stable",
+        "laminas/laminas-http": "*@stable",
+        "laminas/laminas-i18n": "*@stable",
+        "laminas/laminas-i18n-resources": "*@stable",
+        "laminas/laminas-inputfilter": "*@stable",
+        "laminas/laminas-json": "*@stable",
+        "laminas/laminas-loader": "*@stable",
+        "laminas/laminas-log": "*@stable",
+        "laminas/laminas-mail": "*@stable",
+        "laminas/laminas-math": "*@stable",
+        "laminas/laminas-memory": "*@stable",
+        "laminas/laminas-mime": "*@stable",
+        "laminas/laminas-modulemanager": "*@stable",
+        "laminas/laminas-mvc": "*@stable",
+        "laminas/laminas-navigation": "*@stable",
+        "laminas/laminas-paginator": "*@stable",
+        "laminas/laminas-permissions-acl": "*@stable",
+        "laminas/laminas-permissions-rbac": "*@stable",
+        "laminas/laminas-progressbar": "*@stable",
+        "laminas/laminas-serializer": "*@stable",
+        "laminas/laminas-server": "*@stable",
+        "laminas/laminas-servicemanager": "*@stable",
+        "laminas/laminas-session": "*@stable",
+        "laminas/laminas-soap": "*@stable",
+        "laminas/laminas-stdlib": "*@stable",
+        "laminas/laminas-tag": "*@stable",
+        "laminas/laminas-test": "*@stable",
+        "laminas/laminas-text": "*@stable",
+        "laminas/laminas-uri": "*@stable",
+        "laminas/laminas-validator": "*@stable",
+        "laminas/laminas-view": "*@stable",
+        "laminas/laminas-xmlrpc": "*@stable"
     },
-
     "autoload": {
         "psr-4": {
-            "Zend\\Config\\": "src/Zend/Config/src/",
-            "Zend\\Crypt\\": "src/Zend/Crypt/src/",
-            "Zend\\Db\\": "src/Zend/Db/src/",
-            "Zend\\Escaper\\": "src/Zend/Escaper/src/",
-            "Zend\\EventManager\\": "src/Zend/EventManager/src/",
-            "Zend\\Filter\\": "src/Zend/Filter/src/",
-            "Zend\\Form\\": "src/Zend/Form/src/",
-            "Zend\\Http\\": "src/Zend/Http/src/",
-            "Zend\\Hydrator\\": "src/Zend/Hydrator/src/",
-            "Zend\\I18n\\": "src/Zend/I18n/src/",
-            "Zend\\InputFilter\\": "src/Zend/InputFilter/src/",
-            "Zend\\Json\\": "src/Zend/Json/src/",
-            "Zend\\Loader\\": "src/Zend/Loader/src/",
-            "Zend\\Mail\\": "src/Zend/Mail/src/",
-            "Zend\\Math\\": "src/Zend/Math/src/",
-            "Zend\\Mime\\": "src/Zend/Mime/src/",
-            "Zend\\ModuleManager\\": "src/Zend/ModuleManager/src/",
-            "Zend\\Mvc\\": "src/Zend/Mvc/src/",
-            "Zend\\Serializer\\": "src/Zend/Serializer/src/",
-            "Zend\\ServiceManager\\": "src/Zend/ServiceManager/src/",
-            "Zend\\Session\\": "src/Zend/Session/src/",
-            "Zend\\Stdlib\\": "src/Zend/Stdlib/src/",
-            "Zend\\Uri\\": "src/Zend/Uri/src/",
-            "Zend\\Validator\\": "src/Zend/Validator/src/",
-            "Zend\\View\\": "src/Zend/View/src/"
+            "Laminas\\I18n\\": "module/Laminas/I18n/src/",
+            "Laminas\\Stdlib\\": "module/Laminas/Stdlib/src/",
+            "Laminas\\View\\": "module/Laminas/View/src/"
         }
     },
-
     "repositories": [
-    {
-        "type": "git",
-        "url": "https://github.com/hschiebold/Stripe"
-    },
-    {
-        "type": "git",
-        "url": "https://github.com/hschiebold/PayumModule"      
+        {
+            "type": "git",
+            "url": "https://github.com/hschiebold/Stripe"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/hschiebold/PayumModule"
+        }
+    ],
+    "config": {
+        "allow-plugins": {
+            "laminas/laminas-dependency-plugin": true
+        }
     }
-    ]
 }

@@ -7,7 +7,7 @@ use Base\Manager\OptionManager;
 use Base\Service\AbstractService;
 use Booking\Manager\BookingManager;
 use Booking\Manager\ReservationManager;
-use Zend\Cache\StorageFactory;
+use Laminas\Cache\StorageFactory;
 
 class SquareControlService extends AbstractService
 {
@@ -289,7 +289,7 @@ class SquareControlService extends AbstractService
     {
         $client = new \GuzzleHttp\Client();
 
-        // 1. Gecachte URL aus dem Zend Storage abrufen
+        // 1. Gecachte URL aus dem Storage abrufen
         if ($this->cache->hasItem($this->cacheKey)) {
             $cachedUrl = $this->cache->getItem($this->cacheKey);
             if (is_string($cachedUrl) && $cachedUrl !== '') {
@@ -308,7 +308,7 @@ class SquareControlService extends AbstractService
            // Basis-URL des Miniservers extrahieren (z.B. https://loxonecloud.com)
            $targetUrl = rtrim($initialResponse->getHeaderLine('Location'), '/');
 
-           // 3. URL im Zend Cache speichern
+           // 3. URL im Cache speichern
            $this->cache->setItem($this->cacheKey, $targetUrl);
 
            return $targetUrl;

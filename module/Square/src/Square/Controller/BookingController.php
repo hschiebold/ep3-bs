@@ -4,11 +4,11 @@ namespace Square\Controller;
 
 use Booking\Entity\Booking\Bill;
 use RuntimeException;
-use Zend\Json\Json;
-use Zend\Mvc\Controller\AbstractActionController;
-use Zend\ServiceManager\ServiceLocator;
-use Zend\ServiceManager\ServiceManagerAwareInterface;
-use Zend\View\Model\JsonModel;
+use Laminas\Json\Json;
+use Laminas\Mvc\Controller\AbstractActionController;
+use Laminas\ServiceManager\ServiceLocator;
+use Laminas\ServiceManager\ServiceManagerAwareInterface;
+use Laminas\View\Model\JsonModel;
 
 class BookingController extends AbstractActionController
 {

@@ -3,8 +3,8 @@
 namespace Backend\Controller;
 
 use DateTime;
-use Zend\Db\Adapter\Adapter;
-use Zend\Mvc\Controller\AbstractActionController;
+use Laminas\Db\Adapter\Adapter;
+use Laminas\Mvc\Controller\AbstractActionController;
 use GuzzleHttp\Client;
 
 class SquareControlController extends AbstractActionController
