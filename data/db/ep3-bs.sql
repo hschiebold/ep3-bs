@@ -370,7 +370,7 @@ ALTER TABLE `bs_squares_products`
 ALTER TABLE `bs_users_meta`
   ADD CONSTRAINT `bs_users_meta_ibfk_1` FOREIGN KEY (`uid`) REFERENCES `bs_users` (`uid`) ON DELETE CASCADE ON UPDATE CASCADE;
 
---- changes for hschiebold/ep3bs
+-- changes for hschiebold/ep3bs
 
 ALTER TABLE bs_squares_pricing ADD COLUMN member INTEGER NOT NULL DEFAULT 0;
 
