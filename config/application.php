@@ -57,8 +57,6 @@ return array(
         'Payment',
         'Payum\PayumModule',
         'User',
-        'Laminas\Router',
-        'Laminas\Validator',
         
         /**
          * Custom modules

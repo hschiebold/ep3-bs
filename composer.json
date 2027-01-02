@@ -67,13 +67,6 @@
         "laminas/laminas-view": "*@stable",
         "laminas/laminas-xmlrpc": "*@stable"
     },
-    "autoload": {
-        "psr-4": {
-            "Laminas\\I18n\\": "module/Laminas/I18n/src/",
-            "Laminas\\Stdlib\\": "module/Laminas/Stdlib/src/",
-            "Laminas\\View\\": "module/Laminas/View/src/"
-        }
-    },
     "repositories": [
         {
             "type": "git",

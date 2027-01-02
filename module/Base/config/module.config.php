@@ -33,9 +33,7 @@ return array(
             'Base\Service\MailService' => 'Base\Service\MailServiceFactory',
             'Base\Service\MailTransportService' => 'Base\Service\MailTransportServiceFactory',
 
-            // 'MvcTranslator' => 'Base\I18n\Translator\TranslatorFactory',
-            'MvcTranslator' => 'Laminas\I18n\Translator\TranslatorServiceFactory',
-            'Laminas\I18n\Translator\TranslatorInterface' => 'Laminas\Mvc\Service\TranslatorServiceFactory',
+            'MvcTranslator' => 'Base\I18n\Translator\TranslatorFactory',
 
             'Laminas\Db\Adapter\Adapter' => 'Laminas\Db\Adapter\AdapterServiceFactory',
 
@@ -50,8 +48,6 @@ return array(
         ),
 
         'aliases' => array(
-            'Router' => 'Laminas\Router\RouteStackInterface',
-            'MvcTranslator' => 'Laminas\I18n\Translator\TranslatorInterface',
             'Translator' => 'MvcTranslator',
         ),
     ),

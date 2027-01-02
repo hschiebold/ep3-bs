@@ -101,7 +101,6 @@ class NotificationListener extends AbstractListenerAggregate
             ->setLocation(new Location($square->need('name')))
             ->setUrl(new Uri($this->optionManager->need('service.website')))
         ;
-        S
         $vCalendar = new Calendar([$vEvent]);
         $calendar = (new CalendarFactory())->createCalendar($vCalendar); 
 
