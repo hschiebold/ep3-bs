@@ -24,8 +24,8 @@ $last_vat_rate = 19;
                 $this->bookingStatusService->getStatusTitles(), array($this->booking->getBillingStatus())) . '</select>')) ?></p>
 
         <div class="sandbox">
-            <table class="default-table middle-table">
-                <tr>
+            <table class="default-table middle-table edit-bills">
+                <tr class="edit-bills-head">
                     <td><?= $this->t('Description') ?></td>
                     <td class="right-text"><?= $this->t('Time (in minutes)') ?></td>
                     <td class="right-text"><?= $this->option('subject.square.unit.plural') ?></td>
@@ -35,13 +35,13 @@ $last_vat_rate = 19;
 
                 <?php foreach ($this->bills as $bill): ?>
                     <tr>
-                        <td><input type="text" name="ebf-<?= $bill->need('bbid') ?>-description" value="<?= $bill->get('description') ?>" style="width: 220px;"></td>
+                        <td data-label="<?= $this->t('Description') ?>"><input type="text" name="ebf-<?= $bill->need('bbid') ?>-description" value="<?= $bill->get('description') ?>" style="width: 220px;"></td>
 
-                        <td class="right-text"><input type="text" name="ebf-<?= $bill->need('bbid') ?>-time" value="<?= ($bill->get('time') ? ($bill->get('time') / 60) : '') ?>" style="width: 64px; text-align: right;"></td>
+                        <td class="right-text" data-label="<?= $this->t('Time (in minutes)') ?>"><input type="text" name="ebf-<?= $bill->need('bbid') ?>-time" value="<?= ($bill->get('time') ? ($bill->get('time') / 60) : '') ?>" style="width: 64px; text-align: right;"></td>
 
-                        <td class="right-text"><input type="text" name="ebf-<?= $bill->need('bbid') ?>-quantity" value="<?= $bill->get('quantity') ?>" style="width: 64px; text-align: right;"></td>
+                        <td class="right-text" data-label="<?= $this->option('subject.square.unit.plural') ?>"><input type="text" name="ebf-<?= $bill->need('bbid') ?>-quantity" value="<?= $bill->get('quantity') ?>" style="width: 64px; text-align: right;"></td>
 
-                        <td>
+                        <td data-label="<?= $this->t('Price (in cent)') ?>">
                             <input type="text" name="ebf-<?= $bill->need('bbid') ?>-price" value="<?= $bill->get('price') ?>" style="width: 64px; text-align: right;">
 
                             <?php
@@ -72,13 +72,13 @@ $last_vat_rate = 19;
                 <?php endforeach; ?>
 
                 <tr>
-                    <td><input type="text" name="ebf-new-description" placeholder="<?= $this->t('New position') ?>" style="width: 220px;"></td>
+                    <td data-label="<?= $this->t('Description') ?>"><input type="text" name="ebf-new-description" placeholder="<?= $this->t('New position') ?>" style="width: 220px;"></td>
 
-                    <td class="right-text"><input type="text" name="ebf-new-time" style="width: 64px; text-align: right;"></td>
+                    <td class="right-text" data-label="<?= $this->t('Time (in minutes)') ?>"><input type="text" name="ebf-new-time" style="width: 64px; text-align: right;"></td>
 
-                    <td class="right-text"><input type="text" name="ebf-new-quantity" style="width: 64px; text-align: right;"></td>
+                    <td class="right-text" data-label="<?= $this->option('subject.square.unit.plural') ?>"><input type="text" name="ebf-new-quantity" style="width: 64px; text-align: right;"></td>
 
-                    <td>
+                    <td data-label="<?= $this->t('Price (in cent)') ?>">
                         <input type="text" name="ebf-new-price" style="width: 64px; text-align: right;">
 
                         <?php

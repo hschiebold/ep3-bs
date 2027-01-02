@@ -1,0 +1,82 @@
+/* Phones in portrait format. Loaded last; the desktop layout is not affected. */
+
+@media screen and (max-width: 600px) {
+
+    body, body.tennis-rudolstadt { min-width: 0; }
+
+    .content-panel { overflow-wrap: break-word; }
+    img, textarea, select, input { max-width: 100%; box-sizing: border-box; }
+    .no-wrap:not(#header) { white-space: normal; }
+
+    /* Easier to tap */
+    input[type="text"], input[type="password"], select { min-height: 36px; }
+    .default-button { padding-top: 9px; padding-bottom: 9px; }
+    .content-panel a.default-button { margin-bottom: 4px; }
+    #calendar-toolbar .default-button { padding-top: 10px; padding-bottom: 10px; }
+    .messages-panel { left: 6px !important; right: 6px; min-width: 0 !important; }
+
+    input.datepicker.inline-label-container { min-height: 0; width: 140px !important; }
+
+    /* Popup window of the calendar */
+    body > .panel:first-child {
+        position: fixed !important;
+        top: 8px !important;
+        right: 8px;
+        left: 8px !important;
+        max-height: calc(100% - 16px);
+        overflow: auto;
+        padding-top: 38px;
+        -webkit-overflow-scrolling: touch;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+    }
+    a.squarebox-primary-close-link { right: 2px !important; top: 2px !important; padding: 8px 12px !important; }
+
+    /* Forms laid out in side by side columns */
+    .stack-mobile, .stack-mobile > tbody, .stack-mobile > tbody > tr, .stack-mobile > tbody > tr > td { display: block; width: 100%; }
+    .stack-mobile > tbody > tr > td { padding-right: 0; }
+    .stack-mobile .sandbox { height: auto !important; }
+
+    /* Lists as cards (class and data-label are set by js/mobile.js) */
+    .card-table, .card-table tbody { display: block; width: 100%; text-align: left; }
+    .card-table tr:first-child { display: none; }
+    .card-table tr { display: flex; flex-wrap: wrap; margin-bottom: 10px; padding: 4px; border: solid 1px #CCC; border-radius: 6px; }
+    .card-table tr td { display: block; box-sizing: border-box; width: 50%; min-width: 0; padding: 4px 6px; border: 0; text-align: left; }
+    .card-table td[data-label]:before { content: attr(data-label); display: block; font-size: 10px; font-weight: normal; color: #999; }
+    .card-table .priority-col { display: none; }
+    .card-table td.email-col { width: 100%; }
+    .card-table .status-col { width: 50% !important; font-size: 12px !important; font-weight: bold; }
+    .card-table .status-col:first-letter { font-size: 12px; }
+    .card-table .actions-col { width: 100%; opacity: 1 !important; text-align: right; border-top: solid 1px #EEE !important; }
+    .card-table .actions-col a { display: inline-block; padding: 8px 12px; background-color: #d8e2e6; border-radius: 3px; }
+    .card-table .actions-col .symbolic-label { display: inline; }
+    .card-table .actions-col a.symbolic { padding-left: 32px; background-position: 10px center; }
+
+    /* Administration menu */
+    .admin-menu a.default-button { display: block; width: auto !important; margin-bottom: 0; }
+    .admin-menu a.default-button + span { display: block; margin: 4px 2px 0 2px !important; }
+
+    /* My bookings */
+    .my-bookings, .my-bookings tbody { display: block; width: 100%; }
+    .my-bookings tr { display: flex; flex-wrap: wrap; align-items: center; padding: 8px 0; border-bottom: solid 1px #EEE; }
+    .my-bookings td { display: block; padding: 2px 12px 2px 0 !important; height: auto !important; }
+    .my-bookings td:first-child { width: 100%; font-weight: bold; }
+    .my-bookings td:nth-child(2) { width: 100%; }
+    .my-bookings td[colspan] { padding: 8px 0 !important; }
+
+    /* Edit booking bill */
+    .edit-bills, .edit-bills tbody, .edit-bills tr, .edit-bills td { display: block; width: auto; text-align: left !important; }
+    .edit-bills .edit-bills-head { display: none; }
+    .edit-bills tr { padding-bottom: 8px; margin-bottom: 8px; border-bottom: solid 1px #CCC; }
+    .edit-bills td[data-label]:before { content: attr(data-label); display: block; font-size: 10px; color: #999; }
+    .edit-bills input[name$="-description"] { width: 100% !important; margin-left: 0; }
+    .edit-bills input[name$="-vat-rate"] { width: 36px !important; }
+    .edit-bills select { width: auto !important; }
+
+    /* Pricing rules (deeply nested tables) */
+    #pricing-table table, #pricing-table tbody, #pricing-table tr, #pricing-table td { display: block; width: auto; }
+    #pricing-table td { padding-right: 0; }
+    #pricing-table td td { padding-left: 6px; border-left: solid 2px #EEE; }
+    #pricing-table input { box-sizing: content-box; }
+    #pricing-table select { width: auto !important; }
+    #pricing-table .pricing-price { padding-bottom: 8px !important; line-height: 2.8; }
+}
