@@ -6,7 +6,7 @@ use Laminas\I18n\Translator\Translator;
 use Laminas\ServiceManager\FactoryInterface;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 
-abstract class TranslatorFactory implements FactoryInterface
+class TranslatorFactory implements FactoryInterface
 {
 
     public function createService(ServiceLocatorInterface $sm)
