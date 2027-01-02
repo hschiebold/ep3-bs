@@ -1,24 +1,6 @@
 <?php
 
 return array(
-    'router' => array(
-        'routes' => array(
-            'squarecontrol' => array(
-                'type' => 'Literal',
-                'options' => array(
-                    'route' => '/squarecontrol',
-                ),
-                'may_terminate' => false,
-            ),
-        ),
-    ),
-
-    'controllers' => array(
-        'invokables' => array(
-            'SquareControl\Controller\SquareControl' => 'SquareControl\Controller\SquareControlController',
-        ),
-    ),
-
     'service_manager' => array(
         'factories' => array(
             'SquareControl\Service\SquareControlService' => 'SquareControl\Service\SquareControlServiceFactory',
