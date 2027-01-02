@@ -5,7 +5,7 @@ namespace Base\Manager;
 use Laminas\ServiceManager\InitializerInterface;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 
-abstract class AbstractManagerInitializer implements InitializerInterface
+class AbstractManagerInitializer implements InitializerInterface
 {
 
     public function initialize($instance, ServiceLocatorInterface $sm)

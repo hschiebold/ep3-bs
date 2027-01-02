@@ -43,8 +43,8 @@ return array(
         ),
 
         'initializers' => array(
-            // 'AbstractManager' => 'Base\Manager\AbstractManagerInitializer',
-            // 'AbstractService' => 'Base\Service\AbstractServiceInitializer',
+            'AbstractManager' => 'Base\Manager\AbstractManagerInitializer',
+            'AbstractService' => 'Base\Service\AbstractServiceInitializer',
         ),
 
         'aliases' => array(
