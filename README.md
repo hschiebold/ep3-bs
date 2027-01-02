@@ -10,7 +10,16 @@ runs on Laminas MVC 3 / ServiceManager 3 with PHP 8.2 or 8.3 (the intl extension
 
 the parts of PayumModule that are needed are included in module/Payment/src/Payment/Payum (MIT license)
 
-when updating an existing installation: remove 'klarna' and the 'klarna_checkout' gateway from config/autoload/local.php and project.php, then run composer update and set error_reporting in config/init.php to E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED (see init.php.dist)
+### Updating an existing installation
+
+Klarna Checkout has been removed. Before running `composer update`:
+
+1. delete the `klarna_checkout` gateway from `config/autoload/local.php` (otherwise the application fails with "class not found")
+2. remove the `'klarna'` option from `local.php` / `project.php`
+3. if `payment_default` is `'klarna'`, change it to `'paypal'`, `'stripe'` or `'billing'`
+4. complete any pending Klarna payments, they cannot be finished after the update
+
+Then run `composer update` and set `error_reporting` in `config/init.php` to `E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED` (see `init.php.dist`).
 
 css, images (logo) from our instance (to be changed if somebody want's to use this version of ep3-bs)
 
