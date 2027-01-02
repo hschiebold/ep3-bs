@@ -136,7 +136,7 @@ class UserSessionManager extends AbstractManager
             $legacyPw = $user->getMeta('legacy-pw');
 
             if ($legacyPw == md5($pw)) {
-                $user->set('pw', password_hash($pw, PASSWORD_BCRYPT, ['cost' => 6]));
+                $user->set('pw', password_hash($pw, PASSWORD_BCRYPT, ['cost' => 12]));
                 $user->setMeta('legacy-pw', null);
             }
         }
@@ -160,6 +160,12 @@ class UserSessionManager extends AbstractManager
             $container = $this->getSessionContainer();
             $container->uid = $user->need('uid');
 	        $container->status = $user->need('status');
+
+            /* Upgrade hashes created with a lower cost factor */
+
+            if (password_needs_rehash($user->need('pw'), PASSWORD_BCRYPT, ['cost' => 12])) {
+                $user->set('pw', password_hash($pw, PASSWORD_BCRYPT, ['cost' => 12]));
+            }
 
             /* Update last activity and ip */
 

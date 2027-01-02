@@ -55,7 +55,7 @@ class UserManager extends AbstractManager
             'alias' => $alias,
             'status' => $status,
             'email' => $email,
-            'pw' => password_hash($pw, PASSWORD_BCRYPT, ['cost' => 6]),
+            'pw' => password_hash($pw, PASSWORD_BCRYPT, ['cost' => 12]),
         ), $meta);
 
         $this->save($user);

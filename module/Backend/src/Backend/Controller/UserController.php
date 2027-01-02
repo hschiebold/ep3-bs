@@ -128,7 +128,7 @@ class UserController extends AbstractActionController
                 $pw = $eud['euf-pw'];
 
                 if ($pw) {
-                    $user->set('pw', password_hash($pw, PASSWORD_BCRYPT, ['cost' => 6]));
+                    $user->set('pw', password_hash($pw, PASSWORD_BCRYPT, ['cost' => 12]));
                 }
 
                 /* Personal data */

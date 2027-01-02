@@ -112,7 +112,7 @@ class AccountController extends AbstractActionController
             if ($resetForm->isValid()) {
                 $resetData = $resetForm->getData();
 
-                $user->set('pw', password_hash($resetData['prf-pw1'], PASSWORD_BCRYPT, ['cost' => 6]));
+                $user->set('pw', password_hash($resetData['prf-pw1'], PASSWORD_BCRYPT, ['cost' => 12]));
 
                 $user->set('last_activity', date('Y-m-d H:i:s'));
                 $user->set('last_ip', $_SERVER['REMOTE_ADDR']);
@@ -565,7 +565,7 @@ class AccountController extends AbstractActionController
 
                 if (password_verify($passwordCurrent, $user->need('pw'))) {
 
-                    $user->set('pw', password_hash($passwordNew, PASSWORD_BCRYPT, ['cost' => 6]));
+                    $user->set('pw', password_hash($passwordNew, PASSWORD_BCRYPT, ['cost' => 12]));
                     $userManager->save($user);
 
                     $this->flashMessenger()->addSuccessMessage(sprintf($this->t('Your %spassword%s has been updated'),
