@@ -7,6 +7,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 class SquareController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function indexAction()
     {
         $dateStartParam = $this->params()->fromQuery('ds');

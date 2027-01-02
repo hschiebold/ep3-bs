@@ -8,6 +8,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 class CalendarController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function indexAction()
     {
         $serviceManager = @$this->getServiceLocator();

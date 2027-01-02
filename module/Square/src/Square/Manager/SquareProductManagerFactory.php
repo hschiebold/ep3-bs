@@ -2,13 +2,13 @@
 
 namespace Square\Manager;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class SquareProductManagerFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
         $configManager = $sm->get('Base\Manager\ConfigManager');
 

@@ -10,6 +10,8 @@ use GuzzleHttp\Client;
 class SquareControlController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function indexAction()
     {
         $this->authorize('admin.booking');

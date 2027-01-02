@@ -83,7 +83,7 @@ class BehaviourRulesForm extends Form
                 'required' => false,
                 'validators' => array(
                     array(
-                        'name' => 'File/MimeType',
+                        'name' => 'FileMimeType',
                         'options' => array(
                             'mimeType' => 'application/pdf',
                             'message' => 'The selected file must be a PDF document file',
@@ -91,7 +91,7 @@ class BehaviourRulesForm extends Form
                         'break_chain_on_failure' => true,
                     ),
                     array(
-                        'name' => 'File/Size',
+                        'name' => 'FileSize',
                         'options' => array(
                             'min' => '2kB',
                             'max' => '4MB',
@@ -120,7 +120,7 @@ class BehaviourRulesForm extends Form
                 'required' => false,
                 'validators' => array(
                     array(
-                        'name' => 'File/MimeType',
+                        'name' => 'FileMimeType',
                         'options' => array(
                             'mimeType' => 'application/pdf',
                             'message' => 'The selected file must be a PDF document file',
@@ -128,7 +128,7 @@ class BehaviourRulesForm extends Form
                         'break_chain_on_failure' => true,
                     ),
                     array(
-                        'name' => 'File/Size',
+                        'name' => 'FileSize',
                         'options' => array(
                             'min' => '2kB',
                             'max' => '4MB',

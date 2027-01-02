@@ -82,6 +82,16 @@ return array(
     ),
 
     'view_helpers' => array(
+        'aliases' => array(
+            'squareCapacityInfo' => 'SquareCapacityInfo',
+            'squareDateFormat' => 'SquareDateFormat',
+            'squarePricingHints' => 'SquarePricingHints',
+            'squarePricingSummary' => 'SquarePricingSummary',
+            'squareProductChoice' => 'SquareProductChoice',
+            'squareQuantityChoice' => 'SquareQuantityChoice',
+            'squareTimeBlockChoice' => 'SquareTimeBlockChoice',
+        ),
+
         'invokables' => array(
             'SquareCapacityInfo' => 'Square\View\Helper\CapacityInfo',
             'SquareDateFormat' => 'Square\View\Helper\DateFormat',

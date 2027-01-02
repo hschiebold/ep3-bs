@@ -18,9 +18,9 @@ class ConfigLocaleListener extends AbstractListenerAggregate
         $this->request = $request;
     }
 
-    public function attach(EventManagerInterface $events)
+    public function attach(EventManagerInterface $events, $priority = 1)
     {
-        $events->attach('prepare', array($this, 'onPrepare'));
+        $this->listeners[] = $events->attach('prepare', array($this, 'onPrepare'), $priority);
     }
 
     public function onPrepare(Event $event)

@@ -23,6 +23,11 @@ return array(
     ),
 
     'controller_plugins' => array(
+        'aliases' => array(
+            'calendarDetermineDate' => 'CalendarDetermineDate',
+            'calendarDetermineSquares' => 'CalendarDetermineSquares',
+        ),
+
         'invokables' => array(
             'CalendarDetermineDate' => 'Calendar\Controller\Plugin\DetermineDate',
         ),
@@ -33,6 +38,34 @@ return array(
     ),
 
     'view_helpers' => array(
+        'aliases' => array(
+            'calendarCell' => 'CalendarCell',
+            'calendarCellLink' => 'CalendarCellLink',
+            'calendarCellLogic' => 'CalendarCellLogic',
+            'calendarCellRenderEvent' => 'CalendarCellRenderEvent',
+            'calendarCellRenderEventConflict' => 'CalendarCellRenderEventConflict',
+            'calendarCellRenderEventForPrivileged' => 'CalendarCellRenderEventForPrivileged',
+            'calendarCellRenderFree' => 'CalendarCellRenderFree',
+            'calendarCellRenderFreeForPrivileged' => 'CalendarCellRenderFreeForPrivileged',
+            'calendarCellRenderOccupied' => 'CalendarCellRenderOccupied',
+            'calendarCellRenderOccupiedForVisitors' => 'CalendarCellRenderOccupiedForVisitors',
+            'calendarCellRenderReserved' => 'CalendarCellRenderReserved',
+            'calendarCellRenderReservedForPrivileged' => 'CalendarCellRenderReservedForPrivileged',
+            'calendarDateRow' => 'CalendarDateRow',
+            'calendarSquareRow' => 'CalendarSquareRow',
+            'calendarSquareTable' => 'CalendarSquareTable',
+            'calendarTimeRow' => 'CalendarTimeRow',
+            'calendarTimeTable' => 'CalendarTimeTable',
+            'calendarReservationsCleanup' => 'CalendarReservationsCleanup',
+            'calendarReservationsForCell' => 'CalendarReservationsForCell',
+            'calendarReservationsForCol' => 'CalendarReservationsForCol',
+            'calendarEventsCleanup' => 'CalendarEventsCleanup',
+            'calendarEventsForCell' => 'CalendarEventsForCell',
+            'calendarEventsForCol' => 'CalendarEventsForCol',
+            'calendarCellRenderCell' => 'CalendarCellRenderCell',
+            'calendarCellRenderOccupiedForPrivileged' => 'CalendarCellRenderOccupiedForPrivileged',
+        ),
+
         'invokables' => array(
             'CalendarCell' => 'Calendar\View\Helper\Cell\Cell',
             'CalendarCellLink' => 'Calendar\View\Helper\Cell\CellLink',

@@ -2,15 +2,15 @@
 
 namespace User\View\Helper;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class LastBookingsFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
-        $serviceManager = $sm->getServiceLocator();
+        $serviceManager = $sm;
 
         return new LastBookings(
             $serviceManager->get('Booking\Manager\BookingManager'),

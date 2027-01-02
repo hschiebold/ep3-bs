@@ -2,13 +2,13 @@
 
 namespace Event\Manager;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class EventManagerFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
         return new EventManager(
             $sm->get('Event\Table\EventTable'),

@@ -2,19 +2,19 @@
 
 namespace Backend\Controller\Plugin\Booking;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class DetermineParamsFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
         return new DetermineParams(
-            $sm->getServiceLocator()->get('Booking\Manager\BookingManager'),
-            $sm->getServiceLocator()->get('Booking\Manager\ReservationManager'),
-            $sm->getServiceLocator()->get('Square\Manager\SquareManager'),
-            $sm->getServiceLocator()->get('User\Manager\UserManager'));
+            $sm->get('Booking\Manager\BookingManager'),
+            $sm->get('Booking\Manager\ReservationManager'),
+            $sm->get('Square\Manager\SquareManager'),
+            $sm->get('User\Manager\UserManager'));
     }
 
 }

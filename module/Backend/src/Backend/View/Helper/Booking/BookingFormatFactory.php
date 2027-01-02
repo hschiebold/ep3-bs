@@ -2,15 +2,15 @@
 
 namespace Backend\View\Helper\Booking;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class BookingFormatFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
-        return new BookingFormat($sm->getServiceLocator()->get('Square\Manager\SquareManager'), $sm->getServiceLocator()->get('Booking\Manager\Booking\BillManager'), $sm->getServiceLocator()->get('User\Manager\UserManager'));
+        return new BookingFormat($sm->get('Square\Manager\SquareManager'), $sm->get('Booking\Manager\Booking\BillManager'), $sm->get('User\Manager\UserManager'));
     }
 
 }

@@ -2,20 +2,20 @@
 
 namespace Base\Manager;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class ConfigManagerFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
         $configLocaleListener = $sm->get('Base\Manager\Listener\ConfigLocaleListener');
 
         $configManager = new ConfigManager($sm->get('Config'));
 
         $eventManager = $configManager->getEventManager();
-        $eventManager->attach($configLocaleListener);
+        $configLocaleListener->attach($eventManager);
 
         $configManager->prepare();
 

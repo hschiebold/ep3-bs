@@ -18,6 +18,8 @@ use GuzzleHttp\Client;
 class PaymentController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function confirmAction()
     {
 

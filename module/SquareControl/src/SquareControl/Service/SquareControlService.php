@@ -2,15 +2,18 @@
 
 namespace SquareControl\Service;
 
+use RuntimeException;
 use Base\Manager\ConfigManager;
 use Base\Manager\OptionManager;
 use Base\Service\AbstractService;
 use Booking\Manager\BookingManager;
 use Booking\Manager\ReservationManager;
-use Laminas\Cache\StorageFactory;
 
 class SquareControlService extends AbstractService
 {
+
+    protected $cacheKey;
+    protected $client;
 
     protected $configManager;
     protected $optionManager;
@@ -23,23 +26,6 @@ class SquareControlService extends AbstractService
         $this->optionManager = $optionManager;
         $this->bookingManager = $bookingManager;
         $this->reservationManager = $reservationManager;
-
-        $this->cache = StorageFactory::factory([
-    		'adapter' => [
-        		'name'    => 'filesystem', // e.g., filesystem, memcached, redis, apc, memory
-        		'options' => [
-            		'cache_dir' => getcwd() . '/data/cache/',
-            		'ttl'       => $this->configManager->get('squareControlBaseUriCacheTime'),
-        		],
-    		],
-    		'plugins' => [
-        		// Required for storing arrays or objects in adapters like Filesystem
-        		'Serializer',
-        		'ExceptionHandler' => [
-            		'throw_exceptions' => false,
-        		],
-    		],
-		]);
 
         $this->cacheKey = "loxone_miniserver_url_" . $this->configManager->get('squareControlID');
 		$this->client = new \GuzzleHttp\Client(['timeout' => 5.0]);
@@ -251,7 +237,7 @@ class SquareControlService extends AbstractService
         }
         catch (\Exception $e) {
             // Bei Verbindungsfehler Cache-Eintrag entfernen und einmalig erneuern
-            $this->cache->removeItem($this->cacheKey);
+            $this->removeCachedUrl();
             $baseUrl = $this->getMiniserverUrl();
 
             return $this->executeRequest($baseUrl . '/' . $request);
@@ -285,17 +271,46 @@ class SquareControlService extends AbstractService
         return false;
     }   
 
+    private function getCacheFile()
+    {
+        return getcwd() . '/data/cache/' . md5($this->cacheKey) . '.miniserver';
+    }
+
+    private function readCachedUrl()
+    {
+        $file = $this->getCacheFile();
+        $ttl = (int) $this->configManager->get('squareControlBaseUriCacheTime');
+
+        if (! is_file($file) || ($ttl > 0 && filemtime($file) + $ttl < time())) {
+            return null;
+        }
+
+        $url = file_get_contents($file);
+
+        return $url === false || $url === '' ? null : $url;
+    }
+
+    private function writeCachedUrl($url)
+    {
+        // A failed write only means the URL is resolved again next time
+        @file_put_contents($this->getCacheFile(), $url, LOCK_EX);
+    }
+
+    private function removeCachedUrl()
+    {
+        if (is_file($this->getCacheFile())) {
+            @unlink($this->getCacheFile());
+        }
+    }
+
     private function getMiniserverUrl()
     {
         $client = new \GuzzleHttp\Client();
 
         // 1. Gecachte URL aus dem Storage abrufen
-        if ($this->cache->hasItem($this->cacheKey)) {
-            $cachedUrl = $this->cache->getItem($this->cacheKey);
-            if (is_string($cachedUrl) && $cachedUrl !== '') {
-                // var_dump($cachedUrl);
-           		return $cachedUrl;
-            }
+        $cachedUrl = $this->readCachedUrl();
+        if ($cachedUrl !== null) {
+            return $cachedUrl;
         }
 
         // 1. Ziel-URL über dns.loxonecloud.com ermitteln (ohne Redirect zu folgen)
@@ -309,12 +324,12 @@ class SquareControlService extends AbstractService
            $targetUrl = rtrim($initialResponse->getHeaderLine('Location'), '/');
 
            // 3. URL im Cache speichern
-           $this->cache->setItem($this->cacheKey, $targetUrl);
+           $this->writeCachedUrl($targetUrl);
 
            return $targetUrl;
         } else {
            throw new RuntimeException(
-              "Loxone DNS-Auflösung fehlgeschlagen. Status: " . $initialResponse->status()
+              "Loxone DNS-Auflösung fehlgeschlagen. Status: " . $initialResponse->getStatusCode()
            );
         }
     } 

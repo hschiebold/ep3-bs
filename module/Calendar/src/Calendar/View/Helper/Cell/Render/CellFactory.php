@@ -2,15 +2,15 @@
 
 namespace Calendar\View\Helper\Cell\Render;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class CellFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
-        return new Cell($sm->getServiceLocator()->get('Base\Manager\OptionManager'));
+        return new Cell($sm->get('Base\Manager\OptionManager'));
     }
 
 }

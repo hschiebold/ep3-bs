@@ -62,6 +62,10 @@ return array(
     ),
 
     'controller_plugins' => array(
+        'aliases' => array(
+            'validateSetup' => 'ValidateSetup',
+        ),
+
         'factories' => array(
             'ValidateSetup' => 'Setup\Controller\Plugin\ValidateSetupFactory',
         ),

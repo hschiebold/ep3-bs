@@ -59,10 +59,10 @@ class NotificationListener extends AbstractListenerAggregate
         $this->translator = $translator;
     }
 
-    public function attach(EventManagerInterface $events)
+    public function attach(EventManagerInterface $events, $priority = 1)
     {
-        $events->attach('create.single', array($this, 'onCreateSingle'));
-        $events->attach('cancel.single', array($this, 'onCancelSingle'));
+        $this->listeners[] = $events->attach('create.single', array($this, 'onCreateSingle'), $priority);
+        $this->listeners[] = $events->attach('cancel.single', array($this, 'onCancelSingle'), $priority);
     }
 
     public function onCreateSingle(Event $event)

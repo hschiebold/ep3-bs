@@ -3,15 +3,15 @@
 namespace Base\View\Helper;
 
 use Laminas\I18n\View\Helper\CurrencyFormat;
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class CurrencyFormatFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
-        $configManager = $sm->getServiceLocator()->get('Base\Manager\ConfigManager');
+        $configManager = $sm->get('Base\Manager\ConfigManager');
 
         $locale = $configManager->need('i18n.locale');
         $currency = $configManager->need('i18n.currency');

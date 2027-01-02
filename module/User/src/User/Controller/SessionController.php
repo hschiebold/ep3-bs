@@ -8,6 +8,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 class SessionController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function loginAction()
     {
         $serviceManager = @$this->getServiceLocator();

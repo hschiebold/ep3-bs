@@ -2,15 +2,15 @@
 
 namespace User\Controller\Plugin;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class AuthorizeFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
-        return new Authorize($sm->getServiceLocator()->get('User\Manager\UserSessionManager'));
+        return new Authorize($sm->get('User\Manager\UserSessionManager'));
     }
 
 }

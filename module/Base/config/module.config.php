@@ -1,6 +1,12 @@
 <?php
 
 return array(
+    'controllers' => array(
+        'initializers' => array(
+            'ContainerAware' => 'Base\Controller\ContainerAwareInitializer',
+        ),
+    ),
+
     'controller_plugins' => array(
         'invokables' => array(
             'AjaxViewModel' => 'Base\Controller\Plugin\AjaxViewModel',
@@ -19,6 +25,17 @@ return array(
         ),
 
         'aliases' => array(
+            'ajaxViewModel' => 'AjaxViewModel',
+            'defaultViewModel' => 'DefaultViewModel',
+            'jsonViewModel' => 'JsonViewModel',
+            'config' => 'Config',
+            'cookie' => 'Cookie',
+            'dateFormat' => 'DateFormat',
+            'numberFormat' => 'NumberFormat',
+            'option' => 'Option',
+            'redirectBack' => 'RedirectBack',
+            'translate' => 'Translate',
+            't' => 'Translate',
             'T' => 'Translate',
         ),
     ),
@@ -33,7 +50,7 @@ return array(
             'Base\Service\MailService' => 'Base\Service\MailServiceFactory',
             'Base\Service\MailTransportService' => 'Base\Service\MailTransportServiceFactory',
 
-            'MvcTranslator' => 'Base\I18n\Translator\TranslatorFactory',
+            'Laminas\Mvc\I18n\Translator' => 'Base\I18n\Translator\TranslatorFactory',
 
             'Laminas\Db\Adapter\Adapter' => 'Laminas\Db\Adapter\AdapterServiceFactory',
 
@@ -58,7 +75,7 @@ return array(
             'DateRange' => 'Base\View\Helper\DateRange',
 
             'FormDefault' => 'Base\View\Helper\FormDefault',
-            'FormElementErrors' => 'Base\View\Helper\FormElementErrors',
+            'Laminas\Form\View\Helper\FormElementErrors' => 'Base\View\Helper\FormElementErrors',
             'FormElementNotes' => 'Base\View\Helper\FormElementNotes',
             'FormRowCheckbox' => 'Base\View\Helper\FormRowCheckbox',
             'FormRowCompact' => 'Base\View\Helper\FormRowCompact',
@@ -82,9 +99,9 @@ return array(
         'factories' => array(
             'Config' => 'Base\View\Helper\ConfigFactory',
 
-            'CurrencyFormat' => 'Base\View\Helper\CurrencyFormatFactory',
-            'DateFormat' => 'Base\View\Helper\DateFormatFactory',
-            'NumberFormat' => 'Base\View\Helper\NumberFormatFactory',
+            'Laminas\I18n\View\Helper\CurrencyFormat' => 'Base\View\Helper\CurrencyFormatFactory',
+            'Laminas\I18n\View\Helper\DateFormat' => 'Base\View\Helper\DateFormatFactory',
+            'Laminas\I18n\View\Helper\NumberFormat' => 'Base\View\Helper\NumberFormatFactory',
 
             'PriceFormat' => 'Base\View\Helper\PriceFormatFactory',
             'PriceFormatPlain' => 'Base\View\Helper\PriceFormatPlainFactory',
@@ -101,6 +118,35 @@ return array(
         ),
 
         'aliases' => array(
+            'ajaxAwareScript' => 'AjaxAwareScript',
+            'dateRange' => 'DateRange',
+            'formDefault' => 'FormDefault',
+            'formElementErrors' => 'FormElementErrors',
+            'formElementNotes' => 'FormElementNotes',
+            'formRowCheckbox' => 'FormRowCheckbox',
+            'formRowCompact' => 'FormRowCompact',
+            'formRowDefault' => 'FormRowDefault',
+            'formRowSubmit' => 'FormRowSubmit',
+            'links' => 'Links',
+            'message' => 'Message',
+            'prettyDate' => 'PrettyDate',
+            'prettyTime' => 'PrettyTime',
+            'setup' => 'Setup',
+            'timeFormat' => 'TimeFormat',
+            'timeRange' => 'TimeRange',
+            'headerAttributes' => 'HeaderAttributes',
+            'shortUrl' => 'ShortUrl',
+            'config' => 'Config',
+            'currencyFormat' => 'CurrencyFormat',
+            'dateFormat' => 'DateFormat',
+            'numberFormat' => 'NumberFormat',
+            'priceFormat' => 'PriceFormat',
+            'priceFormatPlain' => 'PriceFormatPlain',
+            'messages' => 'Messages',
+            'option' => 'Option',
+            'tabs' => 'Tabs',
+            'headerLocaleChoice' => 'HeaderLocaleChoice',
+            't' => 'translate',
             'T' => 'Translate',
         ),
     ),

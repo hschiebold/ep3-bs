@@ -2,17 +2,17 @@
 
 namespace Backend\Form\ConfigSquare;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class EditProductFormFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
         return new EditProductForm(
-            $sm->getServiceLocator()->get('Base\Manager\ConfigManager'),
-            $sm->getServiceLocator()->get('Square\Manager\SquareManager'));
+            $sm->get('Base\Manager\ConfigManager'),
+            $sm->get('Square\Manager\SquareManager'));
     }
 
 }

@@ -12,6 +12,8 @@ use Laminas\InputFilter\Factory;
 class EditForm extends Form
 {
 
+    protected $configManager;
+
     protected $userManager;
 
     public function __construct(UserManager $userManager, ConfigManager $configManager)

@@ -40,6 +40,22 @@ return array(
     'modules' => array_merge(array(
 
         /**
+         * Framework modules
+         */
+        'Laminas\Router',
+        'Laminas\Db',
+        'Laminas\Filter',
+        'Laminas\Hydrator',
+        'Laminas\InputFilter',
+        'Laminas\Validator',
+        'Laminas\Form',
+        'Laminas\I18n',
+        'Laminas\Mvc\I18n',
+        'Laminas\Session',
+        'Laminas\Mail',
+        'Laminas\Mvc\Plugin\FlashMessenger',
+
+        /**
          * Application core modules
          *
          * Usually, you don't have to change these
@@ -55,7 +71,6 @@ return array(
         'Square',
         'SquareControl',
         'Payment',
-        'Payum\PayumModule',
         'User',
         
         /**

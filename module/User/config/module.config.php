@@ -139,6 +139,10 @@ return array(
     ),
 
     'controller_plugins' => array(
+        'aliases' => array(
+            'authorize' => 'Authorize',
+        ),
+
         'factories' => array(
             'Authorize' => 'User\Controller\Plugin\AuthorizeFactory',
         ),
@@ -159,6 +163,10 @@ return array(
         ),
     ),
 
+    'session_storage' => array(
+        'type' => 'Laminas\\Session\\Storage\\SessionArrayStorage',
+    ),
+
     'form_elements' => array(
         'factories' => array(
             'User\Form\EditEmailForm' => 'User\Form\EditEmailFormFactory',
@@ -167,6 +175,10 @@ return array(
     ),
 
     'view_helpers' => array(
+        'aliases' => array(
+            'userLastBookings' => 'UserLastBookings',
+        ),
+
         'factories' => array(
             'UserLastBookings' => 'User\View\Helper\LastBookingsFactory',
         ),

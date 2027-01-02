@@ -10,6 +10,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 class AccountController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function passwordAction()
     {
         $serviceManager = @$this->getServiceLocator();

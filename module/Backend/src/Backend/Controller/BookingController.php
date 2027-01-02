@@ -13,6 +13,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 class BookingController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function indexAction()
     {
         $this->authorize('admin.booking');

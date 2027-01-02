@@ -2,15 +2,15 @@
 
 namespace Backend\View\Helper\Event;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class EventFormatFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
-        return new EventFormat($sm->getServiceLocator()->get('Square\Manager\SquareManager'));
+        return new EventFormat($sm->get('Square\Manager\SquareManager'));
     }
 
 }

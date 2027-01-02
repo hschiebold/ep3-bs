@@ -10,6 +10,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 class IndexController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function indexAction()
     {
         $this->validateSetup('index');

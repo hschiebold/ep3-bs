@@ -425,6 +425,14 @@ return array(
     ),
 
     'controller_plugins' => array(
+        'aliases' => array(
+            'backendBookingDetermineFilters' => 'BackendBookingDetermineFilters',
+            'backendUserDetermineFilters' => 'BackendUserDetermineFilters',
+            'backendBookingCreate' => 'BackendBookingCreate',
+            'backendBookingDetermineParams' => 'BackendBookingDetermineParams',
+            'backendBookingUpdate' => 'BackendBookingUpdate',
+        ),
+
         'invokables' => array(
             'BackendBookingDetermineFilters' => 'Backend\Controller\Plugin\Booking\DetermineFilters',
 
@@ -457,6 +465,23 @@ return array(
     ),
 
     'view_helpers' => array(
+        'aliases' => array(
+            'backendBookingsFormat' => 'BackendBookingsFormat',
+            'backendEventsFormat' => 'BackendEventsFormat',
+            'backendSquareProductsFormat' => 'BackendSquareProductsFormat',
+            'backendSquareFormat' => 'BackendSquareFormat',
+            'backendSquaresFormat' => 'BackendSquaresFormat',
+            'backendDoorCodeFormat' => 'BackendDoorCodeFormat',
+            'backendDoorCodesFormat' => 'BackendDoorCodesFormat',
+            'backendUserFilterHelp' => 'BackendUserFilterHelp',
+            'backendUserFormat' => 'BackendUserFormat',
+            'backendUsersFormat' => 'BackendUsersFormat',
+            'backendInfo' => 'BackendInfo',
+            'backendBookingFormat' => 'BackendBookingFormat',
+            'backendEventFormat' => 'BackendEventFormat',
+            'backendSquareProductFormat' => 'BackendSquareProductFormat',
+        ),
+
         'invokables' => array(
             'BackendBookingsFormat' => 'Backend\View\Helper\Booking\BookingsFormat',
 

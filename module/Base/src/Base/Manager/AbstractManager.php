@@ -16,7 +16,7 @@ abstract class AbstractManager implements EventManagerAwareInterface
 
     public function setEventManager(EventManagerInterface $events)
     {
-        $events->setIdentifiers(get_class($this));
+        $events->setIdentifiers(array(get_class($this)));
 
         return $this->events = $events;
     }

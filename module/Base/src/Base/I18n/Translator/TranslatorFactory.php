@@ -3,13 +3,13 @@
 namespace Base\I18n\Translator;
 
 use Laminas\I18n\Translator\Translator;
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class TranslatorFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
         $configManager = $sm->get('Base\Manager\ConfigManager');
 

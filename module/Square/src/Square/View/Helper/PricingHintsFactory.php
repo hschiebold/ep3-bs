@@ -2,18 +2,18 @@
 
 namespace Square\View\Helper;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class PricingHintsFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
         return new PricingHints(
-            $sm->getServiceLocator()->get('Base\Manager\OptionManager'),
-            $sm->getServiceLocator()->get('Square\Manager\SquarePricingManager'),
-            $sm->getServiceLocator()->get('User\Manager\UserSessionManager'));
+            $sm->get('Base\Manager\OptionManager'),
+            $sm->get('Square\Manager\SquarePricingManager'),
+            $sm->get('User\Manager\UserSessionManager'));
     }
 
 }

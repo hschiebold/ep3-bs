@@ -5,7 +5,6 @@ namespace User\Form;
 use Base\Manager\OptionManager;
 use User\Entity\User;
 use User\Manager\UserManager;
-use Laminas\Crypt\Password\Bcrypt;
 use Laminas\Form\Form;
 use Laminas\InputFilter\Factory;
 
@@ -254,15 +253,13 @@ class RegistrationForm extends Form
 
         $time = time();
 
-        $bcrypt = new Bcrypt();
-        $bcrypt->setCost(6);
-        $bcrypt->setSalt(str_pad(php_uname(), 16, '!'));
+        $csrfKey = php_uname() . __DIR__;
 
         $this->add(array(
             'name' => 'rf-csrf',
             'type' => 'Hidden',
             'attributes' => array(
-                'value' => $time . $bcrypt->create($time),
+                'value' => $time . hash_hmac('sha256', (string) $time, $csrfKey),
             ),
         ));
 
@@ -657,13 +654,14 @@ class RegistrationForm extends Form
                     array(
                         'name' => 'Callback',
                         'options' => array(
-                            'callback' => function($value) use ($bcrypt) {
+                            'callback' => function($value) {
+                                $csrfKey = php_uname() . __DIR__;
                                 $time = time();
 
                                 $formTime = substr($value, 0, strlen($time));
                                 $formTimeHash = substr($value, strlen($time));
 
-                                if ($formTimeHash != $bcrypt->create($formTime)) {
+                                if (! hash_equals(hash_hmac('sha256', $formTime, $csrfKey), $formTimeHash)) {
                                     return false;
                                 }
 

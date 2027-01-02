@@ -2,13 +2,13 @@
 
 namespace Booking\Service;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class BookingServiceFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
         $notificationListener = $sm->get('Booking\Service\Listener\NotificationListener');
 
@@ -24,7 +24,7 @@ class BookingServiceFactory implements FactoryInterface
             $sm->get('Laminas\Db\Adapter\Adapter')->getDriver()->getConnection());
 
         $eventManager = $bookingService->getEventManager();
-        $eventManager->attach($notificationListener);
+        $notificationListener->attach($eventManager);
 
         return $bookingService;
     }

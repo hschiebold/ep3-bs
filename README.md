@@ -6,9 +6,11 @@ modified with payum / payumModule (https://github.com/Payum/PayumModule) for dir
 
 you can combine it with classic behaviour book on billing too
 
-runnnig with PHP 8.1 - at the moment only some fixes in the existing payum, stripe and twig module for php 8.1 compatibility
+runs on Laminas MVC 3 / ServiceManager 3 with PHP 8.2 or 8.3 (the intl extension is required)
 
-for use with composer without modified vendor path and payumModule + payum/stripe from my forks too
+the parts of PayumModule that are needed are included in module/Payment/src/Payment/Payum (MIT license)
+
+when updating an existing installation: run composer update and set error_reporting in config/init.php to E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED (see init.php.dist)
 
 css, images (logo) from our instance (to be changed if somebody want's to use this version of ep3-bs)
 

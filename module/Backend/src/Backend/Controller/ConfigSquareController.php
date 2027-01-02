@@ -9,6 +9,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 class ConfigSquareController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function indexAction()
     {
         $this->authorize('admin.config');

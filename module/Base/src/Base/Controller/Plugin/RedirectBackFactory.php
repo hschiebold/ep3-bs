@@ -2,15 +2,15 @@
 
 namespace Base\Controller\Plugin;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class RedirectBackFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
-        return new RedirectBack($sm->getServiceLocator()->get('Base\Manager\ConfigManager'));
+        return new RedirectBack($sm->get('Base\Manager\ConfigManager'));
     }
 
 }

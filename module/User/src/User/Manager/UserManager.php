@@ -19,6 +19,8 @@ use Laminas\Db\Sql\Predicate\NotIn;
 class UserManager extends AbstractManager
 {
 
+    protected $buffer;
+
     protected $userTable;
     protected $userMetaTable;
 

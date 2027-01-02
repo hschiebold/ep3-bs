@@ -18,6 +18,18 @@ define('EP3_BS_DEV', true);
  */
 return array(
     'modules' => array(
+        'Laminas\Router',
+        'Laminas\Db',
+        'Laminas\Filter',
+        'Laminas\Hydrator',
+        'Laminas\InputFilter',
+        'Laminas\Validator',
+        'Laminas\Form',
+        'Laminas\I18n',
+        'Laminas\Mvc\I18n',
+        'Laminas\Session',
+        'Laminas\Mail',
+        'Laminas\Mvc\Plugin\FlashMessenger',
         'Base',
         'Setup',
         'Square',

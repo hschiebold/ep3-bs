@@ -2,15 +2,15 @@
 
 namespace Backend\Form\Event;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class EditFormFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
-        return new EditForm($sm->getServiceLocator()->get('Square\Manager\SquareManager'));
+        return new EditForm($sm->get('Square\Manager\SquareManager'));
     }
 
 }

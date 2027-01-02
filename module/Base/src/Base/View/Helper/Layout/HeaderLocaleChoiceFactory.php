@@ -2,18 +2,18 @@
 
 namespace Base\View\Helper\Layout;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class HeaderLocaleChoiceFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
         return new HeaderLocaleChoice(
-            $sm->getServiceLocator()->get('Base\Manager\ConfigManager'),
-            $sm->getServiceLocator()->get('Base\Manager\OptionManager'),
-            $sm->getServiceLocator()->get('Request')->getUri());
+            $sm->get('Base\Manager\ConfigManager'),
+            $sm->get('Base\Manager\OptionManager'),
+            $sm->get('Request')->getUri());
     }
 
 }

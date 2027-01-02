@@ -2,13 +2,13 @@
 
 namespace Base\Manager;
 
-use Laminas\ServiceManager\InitializerInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Initializer\InitializerInterface;
+use Psr\Container\ContainerInterface;
 
 class AbstractManagerInitializer implements InitializerInterface
 {
 
-    public function initialize($instance, ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $instance)
     {
         if ($instance instanceof AbstractManager) {
             $instance->setTranslator($sm->get('Translator'));

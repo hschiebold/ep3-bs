@@ -11,6 +11,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 class UserController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function indexAction()
     {
         $this->authorize('admin.user');

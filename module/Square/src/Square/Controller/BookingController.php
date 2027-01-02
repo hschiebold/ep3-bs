@@ -13,6 +13,8 @@ use Laminas\View\Model\JsonModel;
 class BookingController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function customizationAction()
     {
         $dateStartParam = $this->params()->fromQuery('ds');

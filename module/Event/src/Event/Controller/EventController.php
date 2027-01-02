@@ -7,6 +7,8 @@ use Laminas\Mvc\Controller\AbstractActionController;
 class EventController extends AbstractActionController
 {
 
+    use \Base\Controller\ContainerAwareTrait;
+
     public function indexAction()
     {
         $serviceManager = @$this->getServiceLocator();

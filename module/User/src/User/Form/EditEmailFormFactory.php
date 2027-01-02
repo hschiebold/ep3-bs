@@ -2,15 +2,15 @@
 
 namespace User\Form;
 
-use Laminas\ServiceManager\FactoryInterface;
-use Laminas\ServiceManager\ServiceLocatorInterface;
+use Laminas\ServiceManager\Factory\FactoryInterface;
+use Psr\Container\ContainerInterface;
 
 class EditEmailFormFactory implements FactoryInterface
 {
 
-    public function createService(ServiceLocatorInterface $sm)
+    public function __invoke(ContainerInterface $sm, $requestedName, ?array $options = null)
     {
-        return new EditEmailForm($sm->getServiceLocator()->get('User\Manager\UserManager'));
+        return new EditEmailForm($sm->get('User\Manager\UserManager'));
     }
 
 }
